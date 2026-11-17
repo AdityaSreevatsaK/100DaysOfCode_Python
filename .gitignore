@@ -1,1 +1,7 @@
 .idea/sonarlint/
+
+# Local environment variables and credentials at any depth
+.env
+.env.*
+!.env.example
+!.env.sample
