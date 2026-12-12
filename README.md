@@ -1,8 +1,6 @@
 # <p align="center"><i>100 Days of Code - Python.</i></p>
 
-<p>A comprehensive collection of Python projects developed over 100 days, showcasing skills from basic programming to 
-advanced concepts. This repo includes beginner to advanced tasks, focusing on data science, web development, automation,
-and game development, utilising various libraries and tools.</p>
+<p>This repository contains days 1 to 59 of the 100 Days of Code Python challenge, covering programming fundamentals, games, automation and web development.</p>
 
 <p style="font-style: italic">List of projects in this repository:</p>
 
@@ -91,44 +89,3 @@ and game development, utilising various libraries and tools.</p>
 
 ## Advanced.
 * [Day 59](Day59/Day59.py): Upgraded Blog (Flask, HTML, CSS, Bootstrap)
-* [Day 60](Day60/Day60.py): 
-* [Day 61](Day61/Day61.py): 
-* [Day 62](Day62/Day62.py): 
-* [Day 63](Day63/Day63.py): 
-* [Day 64](Day64/Day64.py): 
-* [Day 65](Day65/Day65.py): 
-* [Day 66](Day66/Day66.py): 
-* [Day 67](Day67/Day67.py): 
-* [Day 68](Day68/Day68.py): 
-* [Day 69](Day69/Day69.py): 
-* [Day 70](Day70/Day70.py): 
-* [Day 71](Day71/Day71.py): 
-* [Day 72](Day72/Day72.py): 
-* [Day 73](Day73/Day73.py): 
-* [Day 74](Day74/Day74.py): 
-* [Day 75](Day75/Day75.py): 
-* [Day 76](Day76/Day76.py): 
-* [Day 77](Day77/Day77.py): 
-* [Day 78](Day78/Day78.py): 
-* [Day 79](Day79/Day79.py): 
-* [Day 80](Day80/Day80.py): 
-* [Day 81](Day81/Day81.py): 
-* [Day 82](Day82/Day82.py): 
-* [Day 83](Day83/Day83.py): 
-* [Day 84](Day84/Day84.py): 
-* [Day 85](Day85/Day85.py): 
-* [Day 86](Day86/Day86.py): 
-* [Day 87](Day87/Day87.py): 
-* [Day 88](Day88/Day88.py): 
-* [Day 89](Day89/Day89.py): 
-* [Day 90](Day90/Day90.py): 
-* [Day 91](Day91/Day91.py): 
-* [Day 92](Day92/Day92.py): 
-* [Day 93](Day93/Day93.py): 
-* [Day 94](Day94/Day94.py): 
-* [Day 95](Day95/Day95.py): 
-* [Day 96](Day96/Day96.py): 
-* [Day 97](Day97/Day97.py): 
-* [Day 98](Day98/Day98.py): 
-* [Day 99](Day99/Day99.py): 
-* [Day 100](Day100/Day100.py):
