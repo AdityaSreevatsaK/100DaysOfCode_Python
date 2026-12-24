@@ -5,22 +5,27 @@ from datetime import date
 from dotenv import load_dotenv
 from flask import Flask, abort, redirect, render_template, url_for
 from flask_bootstrap import Bootstrap5
-from flask_ckeditor import CKEditor
-from flask_wtf.csrf import CSRFProtect
-from sqlalchemy import inspect
+from flask_ckeditor import CKEditor, CKEditorField
+from flask_sqlalchemy import SQLAlchemy
+from flask_wtf import CSRFProtect, FlaskForm
+from sqlalchemy import String, Text, inspect
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from wtforms import StringField, SubmitField
+from wtforms.validators import DataRequired, Length, Regexp
 
-from BlogPost import BlogPost
-from CreatePostForm import CreatePostForm
-from Database import db
+from HtmlSanitiser import sanitise_html
 from sample_posts import sample_posts
-
-DATE_FORMAT = "%B %d, %Y"
 
 print("Day 67 - 100 Days of Code.")
 print("Welcome to RESTful Blog Website.")
 
 load_dotenv()
+
+
+class Base(DeclarativeBase):
+    """Base class for the database model."""
+
 
 app = Flask(__name__)
 # Set FLASK_SECRET_KEY as an environment variable. The random fallback is for development and changes at every start.
@@ -31,29 +36,50 @@ app.config["CKEDITOR_SERVE_LOCAL"] = True
 Bootstrap5(app)
 CKEditor(app)
 CSRFProtect(app)
-db.init_app(app)
+db = SQLAlchemy(app=app, model_class=Base)
 
 
-def create_database():
-    """
-    Creates the database and adds the sample posts, only when the blog is started for the first time.
-    """
-    if not inspect(db.engine).has_table(BlogPost.__tablename__):
+class BlogPost(db.Model):
+    """Database model for a single blog post."""
+    __tablename__ = "blog_posts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(250), unique=True)
+    subtitle: Mapped[str] = mapped_column(String(250))
+    date: Mapped[str] = mapped_column(String(50))
+    body: Mapped[str] = mapped_column(Text)
+    author: Mapped[str] = mapped_column(String(100))
+    img_url: Mapped[str] = mapped_column(String(500))
+
+
+class CreatePostForm(FlaskForm):
+    """Form used to create and edit a blog post."""
+    title = StringField(label="Blog Post Title", validators=[DataRequired(), Length(max=250)])
+    subtitle = StringField(label="Subtitle", validators=[DataRequired(), Length(max=250)])
+    author = StringField(label="Your Name", validators=[DataRequired(), Length(max=100)])
+    # Quotes and brackets are refused, because the address is placed inside the page's CSS.
+    img_url = StringField(label="Blog Image URL", validators=[
+        DataRequired(),
+        Length(max=500),
+        Regexp(r"^(https?://|/static/)[^\s'\"()\\<>]+$",
+               message="Enter an image address that starts with https:// or /static/.")
+    ])
+    # The filter cleans the body before it is validated, stored or shown in the editor.
+    body = CKEditorField(label="Blog Content", validators=[DataRequired()], filters=[sanitise_html])
+    submit = SubmitField(label="Submit Post")
+
+
+# The sample posts are added only when the blog is started for the first time.
+with app.app_context():
+    if not inspect(db.engine).has_table("blog_posts"):
         db.create_all()
-        db.session.add_all(BlogPost(**sample_post) for sample_post in sample_posts)
+        for sample_post in sample_posts:
+            db.session.add(BlogPost(**sample_post))
         db.session.commit()
 
 
 def get_requested_post(post_id):
-    """
-    Fetches a blog post, and stops with a 404 error when it does not exist.
-
-    Args:
-        post_id (int): The ID of the blog post.
-
-    Returns:
-        BlogPost: The blog post.
-    """
+    """Fetches a blog post, and stops with a 404 error when it does not exist."""
     try:
         return db.get_or_404(BlogPost, post_id)
     except OverflowError:
@@ -62,15 +88,7 @@ def get_requested_post(post_id):
 
 
 def is_post_saved(form):
-    """
-    Saves the changes to the database and adds an error to the form when the title is already in use.
-
-    Args:
-        form (CreatePostForm): The submitted form.
-
-    Returns:
-        bool: True when the post was saved, otherwise False.
-    """
+    """Saves the changes, or adds an error to the form when the title is already in use."""
     try:
         db.session.commit()
         return True
@@ -80,67 +98,35 @@ def is_post_saved(form):
         return False
 
 
-with app.app_context():
-    create_database()
-
-
 @app.route('/')
 def get_all_posts():
-    """
-    Fetches all blog posts from the database and renders the homepage.
-
-    Returns:
-        str: Rendered HTML template for the homepage with all blog posts, newest first.
-    """
+    """Renders the homepage with all the blog posts, newest first."""
     posts = db.session.scalars(db.select(BlogPost).order_by(BlogPost.id.desc())).all()
     return render_template(template_name_or_list="index.html", all_posts=posts)
 
 
 @app.route("/about")
 def about():
-    """
-    Renders the "About" page.
-
-    Returns:
-        str: Rendered HTML template for the "About" page.
-    """
+    """Renders the "About" page."""
     return render_template(template_name_or_list="about.html")
 
 
 @app.route("/contact")
 def contact():
-    """
-    Renders the "Contact" page.
-
-    Returns:
-        str: Rendered HTML template for the "Contact" page.
-    """
+    """Renders the "Contact" page."""
     return render_template(template_name_or_list="contact.html")
 
 
 @app.route("/post/<int:post_id>")
 def show_post(post_id):
-    """
-    Renders a specific blog post based on its ID.
-
-    Args:
-        post_id (int): The ID of the blog post to display.
-
-    Returns:
-        str: Rendered HTML template for the specific blog post, or a 404 error when it does not exist.
-    """
+    """Renders a specific blog post based on its ID."""
     requested_post = get_requested_post(post_id)
     return render_template(template_name_or_list="post.html", post=requested_post)
 
 
 @app.route("/new-post", methods=["GET", "POST"])
 def add_new_post():
-    """
-    Renders the form for a new blog post and saves the post when the form is valid.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect to the homepage after saving.
-    """
+    """Renders the form for a new blog post and saves the post when the form is valid."""
     form = CreatePostForm()
     if form.validate_on_submit():
         new_post = BlogPost(
@@ -149,7 +135,7 @@ def add_new_post():
             author=form.author.data,
             img_url=form.img_url.data,
             body=form.body.data,
-            date=date.today().strftime(DATE_FORMAT)
+            date=date.today().strftime("%B %d, %Y")
         )
         db.session.add(new_post)
         if is_post_saved(form):
@@ -159,15 +145,7 @@ def add_new_post():
 
 @app.route("/edit-post/<int:post_id>", methods=["GET", "POST"])
 def edit_post(post_id):
-    """
-    Renders the form filled with an existing blog post and saves the changes. The original date is kept.
-
-    Args:
-        post_id (int): The ID of the blog post to edit.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect to the blog post after saving.
-    """
+    """Renders the form filled with an existing blog post and saves the changes. The original date is kept."""
     post = get_requested_post(post_id)
     form = CreatePostForm(obj=post)
     if form.validate_on_submit():
@@ -183,15 +161,7 @@ def edit_post(post_id):
 
 @app.route("/delete/<int:post_id>", methods=["POST"])
 def delete_post(post_id):
-    """
-    Deletes a blog post. Only POST is accepted, so that a link cannot delete a post by accident.
-
-    Args:
-        post_id (int): The ID of the blog post to delete.
-
-    Returns:
-        Response: Redirect to the homepage.
-    """
+    """Deletes a blog post. Only POST is accepted, so that a link cannot delete a post by accident."""
     post = get_requested_post(post_id)
     db.session.delete(post)
     db.session.commit()
