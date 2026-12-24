@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "bootstrap5/form.html" import render_field %}
+
+{% block content %}
+<h1>To-Do List</h1>
+<p>{{ remaining_count }} {{ "task" if remaining_count == 1 else "tasks" }} remaining</p>
+
+<!-- New task -->
+<form method="post" action="{{ url_for('home', filter=chosen_filter) }}" novalidate>
+    {{ form.hidden_tag() }}
+    {{ render_field(form.title) }}
+    {{ render_field(form.due_date) }}
+    <button class="btn btn-primary" type="submit">Add task</button>
+</form>
+
+<!-- Filters -->
+<ul class="nav nav-pills my-4">
+    {% for task_filter in task_filters %}
+        <li class="nav-item">
+            <a class="nav-link {% if task_filter == chosen_filter %}active{% endif %}"
+               href="{{ url_for('home', filter=task_filter) }}">{{ task_filter | capitalize }}</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<!-- Tasks -->
+<ul class="list-group">
+    {% for task in tasks %}
+        <li class="list-group-item d-flex align-items-center gap-2">
+            <form method="post" action="{{ url_for('toggle_task', task_id=task.id, filter=chosen_filter) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-success" type="submit">
+                    {{ "Not done" if task.is_completed else "Done" }}
+                </button>
+            </form>
+            <div class="flex-grow-1 task-details">
+                <span {% if task.is_completed %}class="completed"{% endif %}>{{ task.title }}</span>
+                {% if task.due_date %}
+                    <br>
+                    <small class="text-muted">Due {{ task.due_date.strftime("%d %b %Y") }}</small>
+                    {% if task.due_date < today and not task.is_completed %}
+                        <span class="badge text-bg-danger">Overdue</span>
+                    {% endif %}
+                {% endif %}
+            </div>
+            <a class="btn btn-sm btn-outline-primary"
+               href="{{ url_for('edit_task', task_id=task.id, filter=chosen_filter) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete_task', task_id=task.id, filter=chosen_filter) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+        </li>
+    {% else %}
+        <li class="list-group-item">There are no tasks here.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

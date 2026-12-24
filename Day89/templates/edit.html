@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "bootstrap5/form.html" import render_form %}
+
+{% block title %}Edit task{% endblock %}
+
+{% block content %}
+<h1>Edit task</h1>
+{{ render_form(form, novalidate=True) }}
+<a class="btn btn-link mt-2" href="{{ url_for('home', filter=chosen_filter) }}">Cancel</a>
+{% endblock %}

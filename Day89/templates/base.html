@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}To-Do List{% endblock %}</title>
+    {{ bootstrap.load_css() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<main class="task-container flex-grow-1">
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p class="mb-0">Made by Aditya Sreevatsa K.</p>
+</footer>
+</body>
+</html>
