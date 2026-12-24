@@ -58,7 +58,7 @@ stock_price = stock_price.json()["Time Series (Daily)"]
 # stock_price = demo["Time Series (Daily)"]
 yesterday_stock_price = float(stock_price[yesterday]['4. close'])
 day_before_yesterday_stock_price = float(stock_price[day_before_yesterday]['4. close'])
-percentage_change_in_stock_price = ((day_before_yesterday_stock_price - yesterday_stock_price) * 100 /
+percentage_change_in_stock_price = ((yesterday_stock_price - day_before_yesterday_stock_price) * 100 /
                                     day_before_yesterday_stock_price)
 if percentage_change_in_stock_price > 5:
     appender = "INCREASE!"
