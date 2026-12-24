@@ -1,12 +1,12 @@
 # <p align="center"><i>100 Days of Code - Python.</i></p>
 
-<p>This repository contains 92 of the 100 days of the 100 Days of Code Python challenge: Days 1 to 64, 66 to 69, 72 to 82 and 84 to 96. They cover programming fundamentals, games, automation, web development with databases and user accounts, REST APIs, data science and portfolio projects.</p>
-
-<p>Days 65, 70, 71, 83 and 97 to 100 are still to be added.</p>
+<p>This repository contains all 100 days of the 100 Days of Code Python challenge, which is now complete. The projects cover programming fundamentals, games, automation, web development with databases and user accounts, REST APIs, data science and portfolio projects.</p>
 
 To install the packages used by the projects, run `pip install -r requirements.txt`.
 
-The datasets for the notebooks of Days 72 to 81 are not included. Each notebook names the files it needs and their source at the top. Day 77 does not need any.
+The datasets for the notebooks of Days 72 to 81, 99 and 100 are not included. Each notebook names the files it needs and their source at the top. Day 77 does not need any.
+
+Day 71 has its own `requirements.txt`, and has not been deployed. Day 98 runs on Windows only.
 
 <p style="font-style: italic">List of projects in this repository:</p>
 
@@ -101,10 +101,14 @@ The datasets for the notebooks of Days 72 to 81 are not included. Each notebook 
 * [Day 63](Day63/Day63.py): Virtual Bookshelf. (Flask, Flask-WTF, Flask-SQLAlchemy and SQLite)
   * [Challenge](Day63/Day63Challenge.py): Bookshelf with Raw SQL. (SQLite)
 * [Day 64](Day64/Day64.py): My Top 10 Movies - Website. (Flask, Flask-WTF, Flask-SQLAlchemy, Requests, DotEnv and TMDB API)
+* [Day 65](Day65/Day65.html): Heron & Reed Hotel - Website Design. (HTML, CSS and SVG)
 * [Day 66](Day66/Day66.py): Cafe REST API. (Flask, Flask-SQLAlchemy, SQLite and DotEnv)
 * [Day 67](Day67/Day67.py): RESTful Blog Website. (Flask, SQLAlchemy, SQLite, Flask-WTF, CKEditor and Bootstrap)
 * [Day 68](Day68/Day68.py): Authentication with Flask. (Flask, Flask-Login, Werkzeug, SQLAlchemy and SQLite)
 * [Day 69](Day69/Day69.py): Blog Website with Users - Capstone. (Flask, Flask-Login, SQLAlchemy, Flask-WTF, CKEditor and Gravatar)
+* [Day 70](Day70/Day70.py): Git and Version Control - Guided Demonstration. (Git, Subprocess and Tempfile)
+* [Day 71](Day71/Day71.py): Deploying the Blog Website. (Flask, SQLAlchemy, PostgreSQL, Gunicorn and Render)
+  * [Deployment Guide](Day71/DEPLOYMENT.md): How to deploy the blog.
 * [Day 72](Day72/Day72.ipynb): College Majors and Salaries. (Pandas)
 * [Day 73](Day73/Day73.ipynb): Popularity of Programming Languages. (Pandas and Matplotlib)
 * [Day 74](Day74/Day74.ipynb): The History of LEGO. (Pandas and Matplotlib)
@@ -118,6 +122,7 @@ The datasets for the notebooks of Days 72 to 81 are not included. Each notebook 
 
 ## Professional.
 * [Day 82](Day82/Day82.py): Text to Morse Code Converter. (Python Script)
+* [Day 83](Day83/Day83.py): Portfolio Website. (Flask, Jinja, HTML and CSS)
 * [Day 84](Day84/Day84.py): Tic Tac Toe. (Python Script)
 * [Day 85](Day85/Day85.py): Image Watermarking App. (Tkinter and Pillow)
 * [Day 86](Day86/Day86.py): Typing Speed Test. (Tkinter)
@@ -131,3 +136,7 @@ The datasets for the notebooks of Days 72 to 81 are not included. Each notebook 
 * [Day 94](Day94/Day94.py): Google Dinosaur Game Bot. (PyAutoGUI, Pillow and Time)
 * [Day 95](Day95/Day95.py): Night Garden Guard - Shooting Game, inspired by Space Invaders. (Turtle, Tkinter and Random)
 * [Day 96](Day96/Day96.py): Weather Website - Custom API. (Flask, Requests, Bootstrap and Open-Meteo API)
+* [Day 97](Day97/Day97.py): The Little Bazaar - Online Shop with a Simulated Payment. (Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF and SQLite)
+* [Day 98](Day98/Day98.py): Folder Organiser - Custom Automation. (OS, Pathlib, JSON and Datetime)
+* [Day 99](Day99/Day99.ipynb): Space Race Analysis. (Pandas, Plotly, Matplotlib and Seaborn)
+* [Day 100](Day100/Day100.ipynb): Analysing Deaths Involving Police in the United States. (Pandas, NumPy, Matplotlib, Seaborn and Plotly)
