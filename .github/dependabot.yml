@@ -7,5 +7,12 @@ updates:
     open-pull-requests-limit: 1
     allow:
       - dependency-type: "all"
+    # Merged automatically, so keep the versions that the notebooks are written for.
+    ignore:
+      - dependency-name: "kaleido"
+      - dependency-name: "pandas"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "plotly"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "deps"
