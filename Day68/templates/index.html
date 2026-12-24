@@ -1,0 +1,13 @@
+{% include "header.html" %}
+
+<h1>Flask Authentication</h1>
+{% if current_user.is_authenticated %}
+<p>Welcome back, {{ current_user.name }}.</p>
+<a class="btn btn-primary" href="{{ url_for('show_secrets') }}">See the Secrets</a>
+{% else %}
+<p>Register or log in to download the secret cheat sheet.</p>
+<a class="btn btn-primary" href="{{ url_for('login') }}">Login</a>
+<a class="btn btn-secondary" href="{{ url_for('register') }}">Register</a>
+{% endif %}
+
+{% include "footer.html" %}

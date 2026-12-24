@@ -1,0 +1,15 @@
+{% include "header.html" %}
+
+<h1>Register</h1>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input class="form-control mb-3" name="name" type="text" placeholder="Name" aria-label="Name" maxlength="100"
+           autocomplete="name" value="{{ request.form.get('name', '') }}" required/>
+    <input class="form-control mb-3" name="email" type="email" placeholder="Email" aria-label="Email" maxlength="250"
+           autocomplete="email" value="{{ request.form.get('email', '') }}" required/>
+    <input class="form-control mb-3" name="password" type="password" placeholder="Password" aria-label="Password"
+           autocomplete="new-password" required/>
+    <button class="btn btn-primary" type="submit">Sign Me Up</button>
+</form>
+
+{% include "footer.html" %}
