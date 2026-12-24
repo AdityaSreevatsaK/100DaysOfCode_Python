@@ -1,0 +1,23 @@
+{% from "bootstrap5/utils.html" import render_messages %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}My Top 10 Movies{% endblock %}</title>
+    {{ bootstrap.load_css() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<main class="container">
+    {{ render_messages() }}
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>Made by Aditya Sreevatsa K.</p>
+    <p class="small">
+        This product uses the <a href="https://www.themoviedb.org">TMDB</a> API but is not endorsed or certified by TMDB.
+    </p>
+</footer>
+</body>
+</html>

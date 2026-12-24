@@ -1,0 +1,28 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #3B2A20;
+    color: #FFF3E0;
+}
+
+main {
+    flex: 1;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.hero {
+    margin-top: 15vh;
+    text-align: center;
+}
+
+.invalid-feedback {
+    color: #FFB4B4;
+}
+
+footer {
+    padding-top: 16px;
+    background-color: #000000;
+    text-align: center;
+}

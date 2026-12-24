@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}All Cafes - Coffee &amp; Wifi{% endblock %}
+
+{% block content %}
+<h1>All Cafes</h1>
+<div class="table-responsive">
+    <table class="table table-dark table-striped table-hover align-middle">
+        <thead>
+        <tr>
+            <th scope="col">Cafe Name</th>
+            <th scope="col">Location</th>
+            <th scope="col">Open</th>
+            <th scope="col">Close</th>
+            <th scope="col">Coffee</th>
+            <th scope="col">Wifi</th>
+            <th scope="col">Power</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for cafe in cafes %}
+        <tr>
+            <td>{{ cafe["Cafe Name"] }}</td>
+            <td><a href="{{ cafe['Location'] }}" target="_blank" rel="noopener">Maps Link</a></td>
+            <td>{{ cafe["Open"] }}</td>
+            <td>{{ cafe["Close"] }}</td>
+            <td>{{ cafe["Coffee"] }}</td>
+            <td>{{ cafe["Wifi"] }}</td>
+            <td>{{ cafe["Power"] }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a class="btn btn-outline-warning" href="{{ url_for('home') }}">Back to Home</a>
+{% endblock %}

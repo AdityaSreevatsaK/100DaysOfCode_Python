@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "bootstrap5/form.html" import render_form %}
+
+{% block title %}Add a Cafe - Coffee &amp; Wifi{% endblock %}
+
+{% block content %}
+<h1>Add a New Cafe</h1>
+{{ render_form(form, novalidate=True) }}
+<a class="btn btn-outline-warning mt-3" href="{{ url_for('show_cafes') }}">See All Cafes</a>
+{% endblock %}

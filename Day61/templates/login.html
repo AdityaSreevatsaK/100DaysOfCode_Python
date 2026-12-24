@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "bootstrap5/form.html" import render_form %}
+
+{% block title %}Log In - Flask Secrets{% endblock %}
+
+{% block content %}
+<h1>Log In</h1>
+{{ render_form(form, novalidate=True) }}
+{% endblock %}

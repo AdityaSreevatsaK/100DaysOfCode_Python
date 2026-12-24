@@ -1,0 +1,20 @@
+{% from "bootstrap5/utils.html" import render_messages %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Virtual Bookshelf{% endblock %}</title>
+    {{ bootstrap.load_css() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<main class="container">
+    {{ render_messages() }}
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>Made by Aditya Sreevatsa K.</p>
+</footer>
+</body>
+</html>
