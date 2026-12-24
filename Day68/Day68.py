@@ -23,8 +23,8 @@ load_dotenv()
 
 # Only the CSS folder is public. Otherwise, /static/files/cheat_sheet.pdf would open without logging in.
 app = Flask(__name__, static_folder="static/css", static_url_path="/static/css")
-# Set SECRET_KEY as an environment variable. The random fallback is for development and changes at every start.
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+# Set FLASK_SECRET_KEY as an environment variable. The random fallback is for development and changes at every start.
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///users.db"
 
 CSRFProtect(app)
@@ -47,9 +47,13 @@ def load_user(user_id):
         user_id (str): The ID of the user.
 
     Returns:
-        User | None: The user, or None when the user no longer exists.
+        User | None: The user, or None when the ID is not valid or the user no longer exists.
     """
-    return db.session.get(User, int(user_id))
+    try:
+        return db.session.get(User, int(user_id))
+    except (ValueError, OverflowError):
+        # The ID is not a number, or is too large for SQLite.
+        return None
 
 
 def get_redirect_target():

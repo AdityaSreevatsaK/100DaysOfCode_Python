@@ -32,8 +32,8 @@ print("Welcome to Blog Website with Users.")
 load_dotenv()
 
 app = Flask(__name__)
-# Set SECRET_KEY as an environment variable. The random fallback is for development and changes at every start.
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+# Set FLASK_SECRET_KEY as an environment variable. The random fallback is for development and changes at every start.
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///blog.db"
 app.config["CKEDITOR_SERVE_LOCAL"] = True
 
@@ -59,9 +59,13 @@ def load_user(user_id):
         user_id (str): The ID of the user.
 
     Returns:
-        User | None: The user, or None when the user no longer exists.
+        User | None: The user, or None when the ID is not valid or the user no longer exists.
     """
-    return db.session.get(User, int(user_id))
+    try:
+        return db.session.get(User, int(user_id))
+    except (ValueError, OverflowError):
+        # The ID is not a number, or is too large for SQLite.
+        return None
 
 
 def admin_only(function):
@@ -108,6 +112,23 @@ def add_sample_posts(author):
     """
     db.session.add_all(BlogPost(author=author, **sample_post) for sample_post in sample_posts)
     db.session.commit()
+
+
+def get_requested_post(post_id):
+    """
+    Fetches a blog post, and stops with a 404 error when it does not exist.
+
+    Args:
+        post_id (int): The ID of the blog post.
+
+    Returns:
+        BlogPost: The blog post.
+    """
+    try:
+        return db.get_or_404(BlogPost, post_id)
+    except OverflowError:
+        # The ID is too large for SQLite, so no blog post can have it.
+        abort(404)
 
 
 def is_post_saved(form):
@@ -238,7 +259,7 @@ def show_post(post_id):
     Returns:
         str | Response: Rendered HTML template for the blog post, or a redirect after a comment is submitted.
     """
-    requested_post = db.get_or_404(BlogPost, post_id)
+    requested_post = get_requested_post(post_id)
     if request.method == "POST" and not current_user.is_authenticated:
         return login_manager.unauthorized()
 
@@ -289,7 +310,7 @@ def edit_post(post_id):
     Returns:
         str | Response: Rendered HTML template for the form, or a redirect to the blog post after saving.
     """
-    post = db.get_or_404(BlogPost, post_id)
+    post = get_requested_post(post_id)
     form = CreatePostForm(obj=post)
     if form.validate_on_submit():
         post.title = form.title.data
@@ -313,7 +334,7 @@ def delete_post(post_id):
     Returns:
         Response: Redirect to the homepage.
     """
-    post = db.get_or_404(BlogPost, post_id)
+    post = get_requested_post(post_id)
     db.session.delete(post)
     db.session.commit()
     return redirect(url_for("get_all_posts"))

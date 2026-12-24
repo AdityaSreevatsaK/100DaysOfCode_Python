@@ -3,7 +3,7 @@ import secrets
 from datetime import date
 
 from dotenv import load_dotenv
-from flask import Flask, redirect, render_template, url_for
+from flask import Flask, abort, redirect, render_template, url_for
 from flask_bootstrap import Bootstrap5
 from flask_ckeditor import CKEditor
 from flask_wtf.csrf import CSRFProtect
@@ -23,8 +23,8 @@ print("Welcome to RESTful Blog Website.")
 load_dotenv()
 
 app = Flask(__name__)
-# Set SECRET_KEY as an environment variable. The random fallback is for development and changes at every start.
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+# Set FLASK_SECRET_KEY as an environment variable. The random fallback is for development and changes at every start.
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///posts.db"
 app.config["CKEDITOR_SERVE_LOCAL"] = True
 
@@ -42,6 +42,23 @@ def create_database():
         db.create_all()
         db.session.add_all(BlogPost(**sample_post) for sample_post in sample_posts)
         db.session.commit()
+
+
+def get_requested_post(post_id):
+    """
+    Fetches a blog post, and stops with a 404 error when it does not exist.
+
+    Args:
+        post_id (int): The ID of the blog post.
+
+    Returns:
+        BlogPost: The blog post.
+    """
+    try:
+        return db.get_or_404(BlogPost, post_id)
+    except OverflowError:
+        # The ID is too large for SQLite, so no blog post can have it.
+        abort(404)
 
 
 def is_post_saved(form):
@@ -112,7 +129,7 @@ def show_post(post_id):
     Returns:
         str: Rendered HTML template for the specific blog post, or a 404 error when it does not exist.
     """
-    requested_post = db.get_or_404(BlogPost, post_id)
+    requested_post = get_requested_post(post_id)
     return render_template(template_name_or_list="post.html", post=requested_post)
 
 
@@ -151,7 +168,7 @@ def edit_post(post_id):
     Returns:
         str | Response: Rendered HTML template for the form, or a redirect to the blog post after saving.
     """
-    post = db.get_or_404(BlogPost, post_id)
+    post = get_requested_post(post_id)
     form = CreatePostForm(obj=post)
     if form.validate_on_submit():
         post.title = form.title.data
@@ -175,7 +192,7 @@ def delete_post(post_id):
     Returns:
         Response: Redirect to the homepage.
     """
-    post = db.get_or_404(BlogPost, post_id)
+    post = get_requested_post(post_id)
     db.session.delete(post)
     db.session.commit()
     return redirect(url_for("get_all_posts"))
