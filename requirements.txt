@@ -40,7 +40,7 @@ pillow>=11.3,<14
 pyautogui>=0.9.54,<1
 pypdf>=5.0,<8
 pyperclip>=1.8.2,<2
-pyttsx3>=2.98,<3
+pyttsx3>=2.99,<3
 
 # Settings read from .env files
 python-dotenv>=1.1,<2
