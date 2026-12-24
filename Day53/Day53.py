@@ -25,9 +25,9 @@ def fetch_property_data():
     soup = BeautifulSoup(response.text, features="html.parser")
 
     links = [link["href"] for link in soup.select(".StyledPropertyCardDataWrapper a")]
-    addresses = [address.get_text().replace(__old=" | ", __new=" ").strip() for address in
+    addresses = [address.get_text().replace(" | ", " ").strip() for address in
                  soup.select(".StyledPropertyCardDataWrapper address")]
-    prices = [price.get_text().replace(__old="/mo", __new="").split("+")[0] for price in
+    prices = [price.get_text().replace("/mo", "").split("+")[0] for price in
               soup.select(".PropertyCardWrapper span") if "$" in price.text]
 
     return links, addresses, prices
