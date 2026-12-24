@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "bootstrap5/form.html" import render_form %}
+
+{% block title %}Add a Movie - My Top 10 Movies{% endblock %}
+
+{% block content %}
+<h1>Add a Movie</h1>
+{{ render_form(form, novalidate=True) }}
+<a class="btn btn-outline-light mt-3" href="{{ url_for('home') }}">Back to My List</a>
+{% endblock %}
