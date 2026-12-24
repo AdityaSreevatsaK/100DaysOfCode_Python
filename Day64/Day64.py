@@ -18,6 +18,8 @@ from MovieSearch import MovieSearch, MovieSearchError
 load_dotenv()
 
 MAXIMUM_TEXT_LENGTH = 250
+# SQLite cannot store a larger whole number, so a larger ID is never in the database.
+MAXIMUM_ID = 2 ** 63 - 1
 LOWEST_RATING = 0
 HIGHEST_RATING = 10
 
@@ -144,7 +146,9 @@ def select_movie(tmdb_id):
     Returns:
         Response: A redirect to the edit page of the film, or to the search form if TMDB fails.
     """
-    chosen_movie = db.session.scalar(db.select(Movie).filter_by(tmdb_id=tmdb_id))
+    chosen_movie = None
+    if tmdb_id <= MAXIMUM_ID:
+        chosen_movie = db.session.scalar(db.select(Movie).filter_by(tmdb_id=tmdb_id))
     if chosen_movie is None:
         try:
             chosen_movie = Movie(**movie_search.find_by_id(tmdb_id))
@@ -156,7 +160,7 @@ def select_movie(tmdb_id):
     return redirect(url_for("edit_movie", movie_id=chosen_movie.id))
 
 
-@app.route("/edit/<int:movie_id>", methods=["GET", "POST"])
+@app.route(f"/edit/<int(max={MAXIMUM_ID}):movie_id>", methods=["GET", "POST"])
 def edit_movie(movie_id):
     """
     Renders the form to rate and review a film and saves the changes once the form is valid.
@@ -177,7 +181,7 @@ def edit_movie(movie_id):
     return render_template(template_name_or_list="edit.html", form=movie_form, movie=requested_movie)
 
 
-@app.route("/delete/<int:movie_id>", methods=["POST"])
+@app.route(f"/delete/<int(max={MAXIMUM_ID}):movie_id>", methods=["POST"])
 def delete_movie(movie_id):
     """
     Deletes a film from the list.

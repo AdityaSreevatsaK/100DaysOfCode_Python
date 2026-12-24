@@ -12,6 +12,8 @@ from wtforms import FloatField, StringField, SubmitField
 from wtforms.validators import DataRequired, InputRequired, Length, NumberRange
 
 MAXIMUM_TEXT_LENGTH = 250
+# SQLite cannot store a larger whole number, so a larger ID is never in the database.
+MAXIMUM_ID = 2 ** 63 - 1
 LOWEST_RATING = 0
 HIGHEST_RATING = 10
 RATING_LABEL = f"Rating (from {LOWEST_RATING} to {HIGHEST_RATING})"
@@ -104,7 +106,7 @@ def add_book():
     return render_template(template_name_or_list="add.html", form=book_form)
 
 
-@app.route("/edit/<int:book_id>", methods=["GET", "POST"])
+@app.route(f"/edit/<int(max={MAXIMUM_ID}):book_id>", methods=["GET", "POST"])
 def edit_rating(book_id):
     """
     Renders the form to change a rating and saves the new rating once the form is valid.
@@ -124,7 +126,7 @@ def edit_rating(book_id):
     return render_template(template_name_or_list="edit.html", form=rating_form, book=requested_book)
 
 
-@app.route("/delete/<int:book_id>", methods=["POST"])
+@app.route(f"/delete/<int(max={MAXIMUM_ID}):book_id>", methods=["POST"])
 def delete_book(book_id):
     """
     Deletes a book from the shelf.
