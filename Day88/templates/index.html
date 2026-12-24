@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "bootstrap5/utils.html" import render_icon %}
+
+{% block content %}
+<h1>Find a cafe to work from</h1>
+
+<!-- Filters -->
+<form class="filters row g-3 align-items-center my-3" method="get" action="{{ url_for('home') }}">
+    <div class="col-md-4">
+        <label class="form-label" for="location">Location</label>
+        <select class="form-select" id="location" name="location">
+            <option value="">All locations</option>
+            {% for location in locations %}
+                <option value="{{ location }}" {% if location == chosen_location %}selected{% endif %}>
+                    {{ location }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-5">
+        {% for name, facility in facilities.items() %}
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="{{ name }}" name="{{ name }}" value="1"
+                       {% if name in chosen_facilities %}checked{% endif %}>
+                <label class="form-check-label" for="{{ name }}">{{ facility.label }}</label>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-coffee" type="submit">Filter</button>
+        <a class="btn btn-link" href="{{ url_for('home') }}">Clear</a>
+    </div>
+</form>
+
+<!-- Cafes -->
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for cafe in cafes %}
+        <div class="col">
+            <div class="card h-100">
+                <img class="card-img-top" src="{{ cafe.img_url }}" alt="{{ cafe.name }}">
+                <div class="card-body">
+                    <h2 class="card-title h5">{{ cafe.name }}</h2>
+                    <p class="card-text mb-2">
+                        {{ render_icon("geo-alt") }} {{ cafe.location }}<br>
+                        {{ render_icon("people") }} {{ cafe.seats }} seats<br>
+                        {{ render_icon("cup-hot") }}
+                        {% if cafe.coffee_price is not none %}₹{{ cafe.coffee_price }}{% else %}Price not known{% endif %}
+                    </p>
+                    {% for name, facility in facilities.items() %}
+                        {% if cafe[name] %}
+                            <span class="badge text-bg-success">{{ render_icon(facility.icon) }} {{ facility.label }}</span>
+                        {% else %}
+                            <span class="badge text-bg-light text-decoration-line-through"
+                                  title="Not available">{{ facility.label }}</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a class="btn btn-sm btn-coffee" href="{{ cafe.map_url }}" target="_blank" rel="noopener">View map</a>
+                    <form method="post" action="{{ url_for('delete_cafe', cafe_id=cafe.id) }}"
+                          onsubmit="return confirm('Delete this cafe?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit"
+                                aria-label="Delete {{ cafe.name }}">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col">
+            <p>No cafes match these filters.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
