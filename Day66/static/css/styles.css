@@ -1,0 +1,22 @@
+body {
+    background-color: #FFFDF6;
+}
+
+.page-header {
+    background-color: #6F4E37;
+    color: #FFFFFF;
+    padding: 48px 16px;
+}
+
+.example {
+    background-color: #F3E9DC;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+footer {
+    background-color: #3E2723;
+    color: #FFFFFF;
+    padding: 16px;
+    text-align: center;
+}
