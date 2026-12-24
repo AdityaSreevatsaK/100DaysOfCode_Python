@@ -208,4 +208,32 @@ PROJECTS = [
         "summary": "Search for a city and see its current weather and the forecast for the days ahead.",
         "tools": ["Flask", "Requests", "Bootstrap", "Open-Meteo API"],
     },
+    {
+        "day": 97,
+        "title": "The Little Bazaar",
+        "category": "web",
+        "summary": "A demo shop with accounts, a cart and past orders. Payment is simulated, so no money is taken.",
+        "tools": ["Flask", "Flask-Login", "SQLAlchemy", "SQLite"],
+    },
+    {
+        "day": 98,
+        "title": "Folder Organiser",
+        "category": "automation",
+        "summary": "Sorts the files of a folder by type, shows the plan before moving anything and can undo it.",
+        "tools": ["Pathlib"],
+    },
+    {
+        "day": 99,
+        "title": "Space Race Analysis",
+        "category": "data",
+        "summary": "Compares space launches since 1957 by country, organisation, cost and outcome.",
+        "tools": ["Pandas", "Plotly", "Matplotlib", "Seaborn"],
+    },
+    {
+        "day": 100,
+        "title": "Deaths Involving Police in the United States",
+        "category": "data",
+        "summary": "Studies fatal police shootings from 2015 to 2017 alongside census data, and states the limits.",
+        "tools": ["Pandas", "Plotly", "Matplotlib", "Seaborn"],
+    },
 ]
