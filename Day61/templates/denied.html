@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - Flask Secrets{% endblock %}
+
+{% block content %}
+<h1>Access Denied</h1>
+<p class="lead">That email and password do not unlock the secret.</p>
+<a class="btn btn-outline-light" href="{{ url_for('login') }}">Try Again</a>
+{% endblock %}

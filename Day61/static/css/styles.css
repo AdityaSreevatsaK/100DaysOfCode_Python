@@ -1,0 +1,23 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #21325E;
+    color: #F1F1F1;
+}
+
+main {
+    flex: 1;
+    max-width: 540px;
+    padding-top: 80px;
+}
+
+.invalid-feedback {
+    color: #FFB4B4;
+}
+
+footer {
+    padding-top: 16px;
+    background-color: #000000;
+    text-align: center;
+}

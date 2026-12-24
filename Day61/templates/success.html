@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Success - Flask Secrets{% endblock %}
+
+{% block content %}
+<h1>Top Secret</h1>
+<p class="lead">You found it! The secret is that forms are safer when the server checks them too.</p>
+<a class="btn btn-outline-light" href="{{ url_for('home') }}">Back to Home</a>
+{% endblock %}
