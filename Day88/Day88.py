@@ -15,24 +15,20 @@ from CafeForm import CafeForm
 
 load_dotenv()
 
-# Columns of the facilities mapped to their label and Bootstrap icon.
-FACILITIES = {
+# The columns of the facilities, with the label and Bootstrap icon of each.
+facilities = {
     "has_wifi": {"label": "Wi-Fi", "icon": "wifi"},
     "has_sockets": {"label": "Sockets", "icon": "plug"},
     "has_toilet": {"label": "Toilet", "icon": "badge-wc"},
     "can_take_calls": {"label": "Calls", "icon": "telephone"},
 }
-# The largest integer SQLite can store. Looking up a higher ID raises an OverflowError.
-MAXIMUM_ID = 2 ** 63 - 1
 
 print("Day 88 - 100 Days of Code.")
 print("Welcome to Cafe and Wifi Website.")
 
 
 class Base(DeclarativeBase):
-    """
-    Base class for the database models.
-    """
+    """Base class for the database models."""
 
 
 app = Flask(__name__)
@@ -46,9 +42,7 @@ CSRFProtect(app)
 
 
 class Cafe(db.Model):
-    """
-    A cafe along with the facilities it offers. Names and locations ignore upper and lower case when compared.
-    """
+    """A cafe and its facilities. Names and locations ignore upper and lower case when compared."""
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100, collation="NOCASE"), unique=True)
     map_url: Mapped[str] = mapped_column(String(500))
@@ -62,51 +56,37 @@ class Cafe(db.Model):
     coffee_price: Mapped[int | None]
 
 
-def create_database():
-    """
-    Creates the database and adds the sample cafes, only when the cafe table does not exist yet.
-    """
-    if not inspect(db.engine).has_table(Cafe.__tablename__):
+with app.app_context():
+    # The sample cafes are added only on the first run.
+    if not inspect(db.engine).has_table("cafe"):
         db.create_all()
-        db.session.add_all(Cafe(**cafe) for cafe in CAFES)
+        for cafe_details in CAFES:
+            db.session.add(Cafe(**cafe_details))
         db.session.commit()
 
 
 @app.route("/")
 def home():
-    """
-    Renders the home page with the cafes that match the chosen location and facilities.
-
-    Returns:
-        str: Rendered HTML template for the home page.
-    """
+    """Renders the home page with the cafes that match the chosen location and facilities."""
     chosen_location = request.args.get("location", "")
-    chosen_facilities = [facility for facility in FACILITIES if request.args.get(facility)]
+    chosen_facilities = [facility for facility in facilities if request.args.get(facility)]
 
     cafe_query = db.select(Cafe).order_by(Cafe.name)
     if chosen_location:
         cafe_query = cafe_query.where(Cafe.location == chosen_location)
     for facility in chosen_facilities:
         cafe_query = cafe_query.where(getattr(Cafe, facility))
+    cafes = db.session.scalars(cafe_query).all()
+    locations = db.session.scalars(db.select(Cafe.location).distinct().order_by(Cafe.location)).all()
 
-    return render_template(
-        template_name_or_list="index.html",
-        cafes=db.session.scalars(cafe_query).all(),
-        locations=db.session.scalars(db.select(Cafe.location).distinct().order_by(Cafe.location)).all(),
-        facilities=FACILITIES,
-        chosen_location=chosen_location,
-        chosen_facilities=chosen_facilities,
-    )
+    return render_template(template_name_or_list="index.html", cafes=cafes, locations=locations,
+                           facilities=facilities, chosen_location=chosen_location,
+                           chosen_facilities=chosen_facilities)
 
 
 @app.route("/add", methods=["GET", "POST"])
 def add_cafe():
-    """
-    Renders the form to add a cafe, and saves the cafe once the form is valid.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect to the home page.
-    """
+    """Renders the form to add a cafe, and saves the cafe once the form is valid."""
     form = CafeForm()
     if form.validate_on_submit():
         new_cafe = Cafe()
@@ -126,16 +106,9 @@ def add_cafe():
 
 @app.route("/delete/<int:cafe_id>", methods=["POST"])
 def delete_cafe(cafe_id):
-    """
-    Deletes a cafe.
-
-    Args:
-        cafe_id (int): The ID of the cafe to delete.
-
-    Returns:
-        Response: Redirect to the home page.
-    """
-    if cafe_id > MAXIMUM_ID:
+    """Deletes a cafe and returns to the home page."""
+    # SQLite cannot store a larger number than this, and looking one up raises an error.
+    if cafe_id > 2 ** 63 - 1:
         abort(404)
     cafe = db.get_or_404(Cafe, cafe_id)
     db.session.delete(cafe)
@@ -143,9 +116,6 @@ def delete_cafe(cafe_id):
     flash(message=f"{cafe.name} has been deleted.", category="success")
     return redirect(url_for("home"))
 
-
-with app.app_context():
-    create_database()
 
 if __name__ == "__main__":
     app.run(port=5000)
