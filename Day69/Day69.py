@@ -8,23 +8,13 @@ from flask import Flask, abort, flash, redirect, render_template, request, url_f
 from flask_bootstrap import Bootstrap5
 from flask_ckeditor import CKEditor
 from flask_login import LoginManager, current_user, login_required, login_user, logout_user
-from flask_wtf.csrf import CSRFProtect
+from flask_wtf import CSRFProtect
 from sqlalchemy.exc import IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from BlogPost import BlogPost
-from Comment import Comment
-from CommentForm import CommentForm
-from CreatePostForm import CreatePostForm
-from Database import db
-from LoginForm import LoginForm
-from RegisterForm import RegisterForm
-from User import User
+from Forms import CommentForm, CreatePostForm, LoginForm, RegisterForm
+from Models import BlogPost, Comment, User, db
 from sample_posts import sample_posts
-
-DATE_FORMAT = "%B %d, %Y"
-HASH_METHOD = "pbkdf2:sha256"
-SALT_LENGTH = 8
 
 print("Day 69 - 100 Days of Code.")
 print("Welcome to Blog Website with Users.")
@@ -52,32 +42,12 @@ with app.app_context():
 
 @login_manager.user_loader
 def load_user(user_id):
-    """
-    Loads the logged-in user from the ID stored in the session.
-
-    Args:
-        user_id (str): The ID of the user.
-
-    Returns:
-        User | None: The user, or None when the ID is not valid or the user no longer exists.
-    """
-    try:
-        return db.session.get(User, int(user_id))
-    except (ValueError, OverflowError):
-        # The ID is not a number, or is too large for SQLite.
-        return None
+    """Loads the logged-in user from the ID stored in the session."""
+    return db.session.get(User, int(user_id))
 
 
 def admin_only(function):
-    """
-    Decorator that allows only the admin to open a page. Everyone else receives a 403 error.
-
-    Args:
-        function (Callable): The function that renders the page.
-
-    Returns:
-        Callable: The protected function.
-    """
+    """Decorator that allows only the admin to open a page. Everyone else receives a 403 error."""
 
     @wraps(function)
     def wrapper(*args, **kwargs):
@@ -88,40 +58,8 @@ def admin_only(function):
     return wrapper
 
 
-def get_redirect_target():
-    """
-    Finds the page to open after logging in. Only the ID of a blog post is accepted, never an address.
-
-    Returns:
-        str: The path of the blog post the user came from, or the path of the homepage.
-    """
-    post_id = request.args.get("post_id", type=int)
-    if post_id is None:
-        return url_for("get_all_posts")
-    return url_for("show_post", post_id=post_id)
-
-
-def add_sample_posts(author):
-    """
-    Adds the sample posts to the database.
-
-    Args:
-        author (User): The user shown as the author of the posts.
-    """
-    db.session.add_all(BlogPost(author=author, **sample_post) for sample_post in sample_posts)
-    db.session.commit()
-
-
 def get_requested_post(post_id):
-    """
-    Fetches a blog post, and stops with a 404 error when it does not exist.
-
-    Args:
-        post_id (int): The ID of the blog post.
-
-    Returns:
-        BlogPost: The blog post.
-    """
+    """Fetches a blog post, and stops with a 404 error when it does not exist."""
     try:
         return db.get_or_404(BlogPost, post_id)
     except OverflowError:
@@ -130,15 +68,7 @@ def get_requested_post(post_id):
 
 
 def is_post_saved(form):
-    """
-    Saves the changes to the database and adds an error to the form when the title is already in use.
-
-    Args:
-        form (CreatePostForm): The submitted form.
-
-    Returns:
-        bool: True when the post was saved, otherwise False.
-    """
+    """Saves the changes, or adds an error to the form when the title is already in use."""
     try:
         db.session.commit()
         return True
@@ -150,19 +80,11 @@ def is_post_saved(form):
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
-    """
-    Renders the registration form, and creates the account and logs the user in when the form is valid.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect after the form is submitted.
-    """
+    """Renders the registration form, and creates the account and logs the user in when the form is valid."""
     form = RegisterForm()
     if form.validate_on_submit():
-        new_user = User(
-            name=form.name.data,
-            email=form.email.data.lower(),
-            password_hash=generate_password_hash(form.password.data, method=HASH_METHOD, salt_length=SALT_LENGTH)
-        )
+        password_hash = generate_password_hash(form.password.data, method="pbkdf2:sha256", salt_length=8)
+        new_user = User(name=form.name.data, email=form.email.data.lower(), password_hash=password_hash)
         db.session.add(new_user)
         try:
             db.session.commit()
@@ -172,7 +94,9 @@ def register():
             return redirect(url_for("login"))
         # The first person to register is the admin, and the blog starts with their sample posts.
         if new_user.is_admin:
-            add_sample_posts(author=new_user)
+            for sample_post in sample_posts:
+                db.session.add(BlogPost(author=new_user, **sample_post))
+            db.session.commit()
         login_user(new_user)
         return redirect(url_for("get_all_posts"))
     return render_template(template_name_or_list="register.html", form=form)
@@ -180,12 +104,7 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    """
-    Renders the login form and logs the user in when the email and password are correct.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect after logging in.
-    """
+    """Renders the login form and logs the user in when the email and password are correct."""
     form = LoginForm()
     if form.validate_on_submit():
         user = db.session.scalar(db.select(User).where(User.email == form.email.data.lower()))
@@ -195,68 +114,44 @@ def login():
             flash("That password is incorrect. Please try again.")
         else:
             login_user(user)
-            return redirect(get_redirect_target())
+            # Only the ID of a post is accepted, never an address, so it cannot lead to another website.
+            post_id = request.args.get("post_id", type=int)
+            if post_id is None:
+                return redirect(url_for("get_all_posts"))
+            return redirect(url_for("show_post", post_id=post_id))
     return render_template(template_name_or_list="login.html", form=form)
 
 
 @app.route("/logout", methods=["POST"])
 @login_required
 def logout():
-    """
-    Logs the user out. Only POST is accepted, so that a link on another website cannot do it.
-
-    Returns:
-        Response: Redirect to the homepage.
-    """
+    """Logs the user out. Only POST is accepted, so that a link on another website cannot do it."""
     logout_user()
     return redirect(url_for("get_all_posts"))
 
 
 @app.route('/')
 def get_all_posts():
-    """
-    Fetches all blog posts from the database and renders the homepage.
-
-    Returns:
-        str: Rendered HTML template for the homepage with all blog posts, newest first.
-    """
+    """Renders the homepage with all the blog posts, newest first."""
     posts = db.session.scalars(db.select(BlogPost).order_by(BlogPost.id.desc())).all()
     return render_template(template_name_or_list="index.html", all_posts=posts)
 
 
 @app.route("/about")
 def about():
-    """
-    Renders the "About" page.
-
-    Returns:
-        str: Rendered HTML template for the "About" page.
-    """
+    """Renders the "About" page."""
     return render_template(template_name_or_list="about.html")
 
 
 @app.route("/contact")
 def contact():
-    """
-    Renders the "Contact" page.
-
-    Returns:
-        str: Rendered HTML template for the "Contact" page.
-    """
+    """Renders the "Contact" page."""
     return render_template(template_name_or_list="contact.html")
 
 
 @app.route("/post/<int:post_id>", methods=["GET", "POST"])
 def show_post(post_id):
-    """
-    Renders a specific blog post with its comments, and saves a new comment from a logged-in user.
-
-    Args:
-        post_id (int): The ID of the blog post to display.
-
-    Returns:
-        str | Response: Rendered HTML template for the blog post, or a redirect after a comment is submitted.
-    """
+    """Renders a specific blog post with its comments, and saves a new comment from a logged-in user."""
     requested_post = get_requested_post(post_id)
     if request.method == "POST" and not current_user.is_authenticated:
         flash(login_manager.login_message)
@@ -275,12 +170,7 @@ def show_post(post_id):
 @app.route("/new-post", methods=["GET", "POST"])
 @admin_only
 def add_new_post():
-    """
-    Renders the form for a new blog post and saves the post when the form is valid.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect to the homepage after saving.
-    """
+    """Renders the form for a new blog post and saves the post when the form is valid."""
     form = CreatePostForm()
     if form.validate_on_submit():
         new_post = BlogPost(
@@ -289,7 +179,7 @@ def add_new_post():
             img_url=form.img_url.data,
             body=form.body.data,
             author_id=current_user.id,
-            date=date.today().strftime(DATE_FORMAT)
+            date=date.today().strftime("%B %d, %Y")
         )
         db.session.add(new_post)
         if is_post_saved(form):
@@ -300,15 +190,7 @@ def add_new_post():
 @app.route("/edit-post/<int:post_id>", methods=["GET", "POST"])
 @admin_only
 def edit_post(post_id):
-    """
-    Renders the form filled with an existing blog post and saves the changes. The original date is kept.
-
-    Args:
-        post_id (int): The ID of the blog post to edit.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect to the blog post after saving.
-    """
+    """Renders the form filled with an existing blog post and saves the changes. The original date is kept."""
     post = get_requested_post(post_id)
     form = CreatePostForm(obj=post)
     if form.validate_on_submit():
@@ -324,15 +206,7 @@ def edit_post(post_id):
 @app.route("/delete/<int:post_id>", methods=["POST"])
 @admin_only
 def delete_post(post_id):
-    """
-    Deletes a blog post along with its comments. Only POST is accepted, so that a link cannot delete a post.
-
-    Args:
-        post_id (int): The ID of the blog post to delete.
-
-    Returns:
-        Response: Redirect to the homepage.
-    """
+    """Deletes a blog post along with its comments. Only POST is accepted, so that a link cannot delete a post."""
     post = get_requested_post(post_id)
     db.session.delete(post)
     db.session.commit()
