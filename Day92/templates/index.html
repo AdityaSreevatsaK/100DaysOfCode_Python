@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image Colour Palette Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<header>
+    <h1>Image Colour Palette Generator</h1>
+    <p>Upload an image to see its ten most common colours.</p>
+</header>
+<main>
+    <form action="{{ url_for('show_palette') }}" method="post" enctype="multipart/form-data">
+        <label for="image">Choose an image (PNG, JPEG, WebP, GIF or BMP, up to 10 MB)</label>
+        <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.webp,.gif,.bmp" required>
+        <button type="submit">Find Colours</button>
+    </form>
+    {% if error_message %}
+        <p class="error" role="alert">{{ error_message }}</p>
+    {% endif %}
+    {% if colours %}
+        <section class="results">
+            <img src="{{ preview }}" alt="Preview of the uploaded image">
+            <table>
+                <thead>
+                <tr>
+                    <th>Colour</th>
+                    <th>Hex Code</th>
+                    <th>Percentage</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for colour in colours %}
+                    <tr>
+                        <td><span class="swatch" style="background-color: {{ colour.hex_code }}"></span></td>
+                        <td><code>{{ colour.hex_code }}</code></td>
+                        <td>{{ "%.2f"|format(colour.percentage) }}%</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        <p class="note">Similar shades are grouped together, and transparent areas are ignored.</p>
+    {% endif %}
+</main>
+<footer>
+    <p>Made by Aditya Sreevatsa K.</p>
+</footer>
+</body>
+</html>
