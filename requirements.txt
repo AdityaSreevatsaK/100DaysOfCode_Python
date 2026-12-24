@@ -39,7 +39,7 @@ colorgram.py>=1.2,<2
 pillow>=13.0.0,<14
 pyautogui>=0.9.54,<1
 pypdf>=5.0,<8
-pyperclip>=1.8.2,<2
+pyperclip>=1.11.0,<2
 pyttsx3>=2.99,<3
 
 # Settings read from .env files
