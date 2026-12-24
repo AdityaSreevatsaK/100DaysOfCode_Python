@@ -1,0 +1,29 @@
+body {
+    background-color: #F0F8FF;
+}
+
+.navbar {
+    background-color: #2874A6;
+}
+
+.current-weather {
+    background-color: #D6EAF8;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.temperature {
+    font-size: 48px;
+    line-height: 1.1;
+}
+
+footer {
+    background-color: #1B4F72;
+    color: #FFFFFF;
+    padding: 16px;
+    text-align: center;
+}
+
+footer a {
+    color: #FFFFFF;
+}

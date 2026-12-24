@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if error_message %}
+    <div class="alert alert-warning" role="alert">{{ error_message }}</div>
+{% endif %}
+<h1>What is the weather like?</h1>
+<p>Search for a city to see its current conditions and the forecast for the next 7 days.</p>
+{% endblock %}

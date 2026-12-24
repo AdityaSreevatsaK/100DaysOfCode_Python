@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Choose a city{% endblock %}
+
+{% block content %}
+<h1>Which {{ city_name }}?</h1>
+<p>Several places match your search. Choose one to see its weather.</p>
+<div class="list-group">
+    {% for city in cities %}
+        <a class="list-group-item list-group-item-action"
+           href="{{ url_for('show_weather', latitude=city.latitude, longitude=city.longitude, label=city.label) }}">
+            {{ city.label }}
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}
