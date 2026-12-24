@@ -17,3 +17,8 @@ instance/
 # Python and Jupyter caches
 __pycache__/
 .ipynb_checkpoints/
+
+# Files the scripts create when run
+Day86/best_score.txt
+Day91/*.wav
+Day93/books.csv
