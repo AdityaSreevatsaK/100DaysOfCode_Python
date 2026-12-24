@@ -44,7 +44,7 @@ for destination_code in destinations:
         emails = [row['email'] for row in users]
         names = [row['firstName'] for row in users]
 
-        message = (f'Low price alert! Only £{flight.price} to fly from {flight.origin_city} - {flight.origin_airport} '
+        message = (f'Low price alert! Only Â£{flight.price} to fly from {flight.origin_city} - {flight.origin_airport} '
                    f'to {flight.destination_city}-{flight.destination_airport}, '
                    f'from {flight.out_date} to {flight.return_date}.')
 
