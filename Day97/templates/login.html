@@ -1,0 +1,18 @@
+{% from "form_field.html" import render_field %}
+{% set title = "Log In" %}
+{% include "header.html" %}
+
+<section class="panel">
+    <h1>Log in</h1>
+    <form method="post" novalidate>
+        {{ form.csrf_token }}
+        {{ render_field(form.email) }}
+        {{ render_field(form.password) }}
+        {{ form.submit(class="button") }}
+    </form>
+    <p>New here?
+        <a href="{{ url_for('register', next=request.args.get('next'), product_id=request.args.get('product_id')) }}">Create
+            an account</a>.</p>
+</section>
+
+{% include "footer.html" %}

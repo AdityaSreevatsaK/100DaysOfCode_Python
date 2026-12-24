@@ -1,0 +1,48 @@
+{% set title = "Shop" %}
+{% include "header.html" %}
+
+<section class="welcome">
+    <h1>Small things, made to last.</h1>
+    <p>Everyday goods for the desk, the kitchen, the home and the trail.</p>
+</section>
+
+<form class="search" method="get" action="{{ url_for('home') }}" role="search">
+    <input name="search" type="search" placeholder="Search the shop" aria-label="Search the shop" maxlength="100"
+           value="{{ search_text }}"/>
+    <select name="category" aria-label="Category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+        <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+    </select>
+    <button class="button" type="submit">Search</button>
+</form>
+
+{% if products %}
+<ul class="product-grid">
+    {% for product in products %}
+    <li class="product-card">
+        <a href="{{ url_for('show_product', product_id=product.id) }}">
+            <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="" width="200" height="160"/>
+            <span class="category">{{ product.category }}</span>
+            <h2>{{ product.name }}</h2>
+        </a>
+        <p class="price">
+            {{ product.price_paise | rupees }}
+            {% if product.stock == 0 %}
+            <span class="badge sold-out">Sold out</span>
+            {% elif product.stock == 1 %}
+            <span class="badge">Last one</span>
+            {% endif %}
+        </p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty">
+    <p>No products match your search.</p>
+    <a class="button" href="{{ url_for('home') }}">Show All Products</a>
+</div>
+{% endif %}
+
+{% include "footer.html" %}
