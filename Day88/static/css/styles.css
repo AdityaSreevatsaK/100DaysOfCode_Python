@@ -1,0 +1,37 @@
+body {
+    background-color: #FFFDF6;
+}
+
+.navbar {
+    background-color: #6F4E37;
+}
+
+.filters {
+    background-color: #F3E9DC;
+    border-radius: 8px;
+    padding: 0 8px 16px;
+}
+
+.card-img-top {
+    background-color: #F3E9DC;
+    height: 200px;
+    object-fit: cover;
+}
+
+.btn-coffee,
+.btn-coffee:hover {
+    background-color: #6F4E37;
+    color: #FFFFFF;
+}
+
+.form-container {
+    margin: 0 auto;
+    max-width: 640px;
+}
+
+footer {
+    background-color: #3E2723;
+    color: #FFFFFF;
+    padding: 16px;
+    text-align: center;
+}

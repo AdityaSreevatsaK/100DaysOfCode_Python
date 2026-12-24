@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "bootstrap5/utils.html" import render_icon %}
+
+{% block title %}Weather in {{ label }}{% endblock %}
+
+{% block content %}
+<h1>{{ label }}</h1>
+
+<!-- Current conditions -->
+<section class="current-weather my-4">
+    <div class="d-flex align-items-center gap-4">
+        {{ render_icon(current.weather.icon, size="4em") }}
+        <div>
+            <p class="temperature mb-0">{{ current.temperature_2m }}°C</p>
+            <p class="mb-0">{{ current.weather.description }}</p>
+        </div>
+    </div>
+    <ul class="list-inline mt-3 mb-0">
+        <li class="list-inline-item">Feels like {{ current.apparent_temperature }}°C</li>
+        <li class="list-inline-item">Humidity {{ current.relative_humidity_2m }}%</li>
+        <li class="list-inline-item">Wind {{ current.wind_speed_10m }} km/h</li>
+        <li class="list-inline-item">Precipitation {{ current.precipitation }} mm</li>
+    </ul>
+</section>
+
+<!-- Daily forecast -->
+<h2>7-day forecast</h2>
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+        <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Weather</th>
+            <th scope="col">High</th>
+            <th scope="col">Low</th>
+            <th scope="col">Chance of rain</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for day in forecast %}
+            <tr>
+                <td>{{ day.date.strftime("%a %d %b") }}</td>
+                <td>{{ render_icon(day.weather.icon) }} {{ day.weather.description }}</td>
+                <td>{{ day.temperature_2m_max }}°C</td>
+                <td>{{ day.temperature_2m_min }}°C</td>
+                <td>
+                    {% if day.precipitation_probability_max is none %}Not known{% else %}
+                        {{ day.precipitation_probability_max }}%{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
