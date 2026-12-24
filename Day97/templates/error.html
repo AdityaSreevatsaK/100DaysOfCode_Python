@@ -1,0 +1,10 @@
+{% set title = error.name %}
+{% include "header.html" %}
+
+<div class="empty">
+    <h1>{{ error.name }}</h1>
+    <p>{{ error.description }}</p>
+    <a class="button" href="{{ url_for('home') }}">Back to the Shop</a>
+</div>
+
+{% include "footer.html" %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{{ title }} | The Little Bazaar</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mug.svg') }}"/>
+    <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet"/>
+</head>
+<body>
+<!-- Navigation-->
+<header class="site-header">
+    <nav class="container navigation" aria-label="Main">
+        <a class="brand" href="{{ url_for('home') }}">The Little Bazaar</a>
+        <ul>
+            {% if current_user.is_authenticated %}
+            <li><a href="{{ url_for('show_cart') }}">Cart <span class="cart-count">{{ cart_count }}</span></a></li>
+            <li><a href="{{ url_for('show_orders') }}">Orders</a></li>
+            <li>
+                <form action="{{ url_for('logout') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button class="link-button" type="submit">Log Out</button>
+                </form>
+            </li>
+            {% else %}
+            <li><a href="{{ url_for('login') }}">Log In</a></li>
+            <li><a href="{{ url_for('register') }}">Register</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>
+<main class="container">
+    {% for message in get_flashed_messages() %}
+    <p class="message" role="status">{{ message }}</p>
+    {% endfor %}

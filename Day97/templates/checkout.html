@@ -1,0 +1,42 @@
+{% from "form_field.html" import render_field %}
+{% set title = "Checkout" %}
+{% include "header.html" %}
+
+<h1>Checkout</h1>
+<p class="demo-notice"><strong>This is a demo. No money will be taken and nothing will be delivered.</strong>
+    You will never be asked for card details. Feel free to use a made-up address.</p>
+
+<div class="checkout">
+    <form method="post" novalidate>
+        <h2>Delivery details</h2>
+        {{ form.csrf_token }}
+        {{ form.checkout_token }}
+        {{ form.shown_total }}
+        {% for error in form.checkout_token.errors %}
+        <p class="field-error">{{ error }}</p>
+        {% endfor %}
+        {{ render_field(form.full_name) }}
+        {{ render_field(form.address) }}
+        {{ render_field(form.city) }}
+        {{ render_field(form.pin_code) }}
+        <h2>Simulated payment</h2>
+        <p class="note">Choose what the pretend payment provider should answer.</p>
+        <div class="payment-buttons">
+            {{ form.pay(class="button") }}
+            {{ form.decline(class="button secondary") }}
+        </div>
+    </form>
+
+    <section class="summary">
+        <h2>Order summary</h2>
+        <ul>
+            {% for item in cart_items %}
+            <li><span>{{ item.quantity }} × {{ item.product.name }}</span> {{ item.subtotal_paise | rupees }}</li>
+            {% endfor %}
+            <li class="summary-total"><span>Total</span> {{ total_paise | rupees }}</li>
+        </ul>
+        <a href="{{ url_for('show_cart') }}">Change your cart</a>
+    </section>
+</div>
+
+{% include "footer.html" %}

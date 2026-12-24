@@ -1,0 +1,33 @@
+{% set title = "Order #" ~ order.id %}
+{% include "header.html" %}
+
+<h1>Order #{{ order.id }} is confirmed</h1>
+<p class="note">Placed on {{ order.created_at.strftime("%d %B %Y at %H:%M") }} UTC.
+    Payment reference {{ order.payment_reference }}.</p>
+
+<div class="checkout">
+    <section class="summary">
+        <h2>Items</h2>
+        <ul>
+            {% for item in order.items %}
+            <li>
+                <span>{{ item.quantity }} × <a href="{{ url_for('show_product', product_id=item.product_id) }}">{{ item.product_name }}</a></span>
+                {{ item.subtotal_paise | rupees }}
+            </li>
+            {% endfor %}
+            <li class="summary-total"><span>Total</span> {{ order.total_paise | rupees }}</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Delivery address</h2>
+        <address>
+            {{ order.full_name }}<br/>
+            {{ order.address }}<br/>
+            {{ order.city }} {{ order.pin_code }}
+        </address>
+        <p class="note">This is a demo order. No money was taken and nothing will be delivered.</p>
+        <a href="{{ url_for('show_orders') }}">See all orders</a>
+    </section>
+</div>
+
+{% include "footer.html" %}
