@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% set page_name = categories[chosen_category] if chosen_category else "Projects" %}
+{% block title %}{{ page_name }} - {% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <h1>{{ page_name }}</h1>
+    <!-- The filters are plain links, so they work without JavaScript and every category has its own address. -->
+    <nav class="filters" aria-label="Filter by category">
+        <ul>
+            <li>
+                <a href="{{ url_for('show_all_projects') }}"
+                   {% if not chosen_category %}aria-current="page"{% endif %}>All
+                    <span>{{ number_of_projects }}</span></a>
+            </li>
+            {% for key, name in categories.items() %}
+            <li>
+                <a class="category-{{ key }}" href="{{ url_for('show_category', category=key) }}"
+                   {% if key == chosen_category %}aria-current="page"{% endif %}>{{ name }}
+                    <span>{{ category_counts[key] }}</span></a>
+            </li>
+            {% endfor %}
+        </ul>
+    </nav>
+</section>
+
+<ul class="project-list">
+    {% for project in projects %}
+    <li class="project category-{{ project.category }}" id="day-{{ project.day }}">
+        <p class="project-day"><span class="visually-hidden">Day</span> {{ project.day }}</p>
+        <div class="project-text">
+            <h2><a href="{{ get_project_url(project) }}">{{ project.title }}</a></h2>
+            <p>{{ project.summary }}</p>
+        </div>
+        <div class="project-details">
+            <p class="project-label">{{ categories[project.category] }}</p>
+            <p class="tools">{{ project.tools | join(", ") }}</p>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
