@@ -1,11 +1,11 @@
 import os
-import re
 import smtplib
 import ssl
 from email.message import EmailMessage
 
 import requests
 from dotenv import load_dotenv
+from email_validator import EmailNotValidError, validate_email
 from flask import Flask, abort, render_template, request
 
 # Set EMAIL_ADDRESS, EMAIL_PASSWORD and SMTP_ADDRESS (e.g. smtp.gmail.com) as environment variables or in a .env file.
@@ -21,7 +21,6 @@ TIMEOUT_IN_SECONDS = 10
 CONTACT_FIELDS = ("name", "email", "phone", "message")
 CONTACT_HEADING = "Contact Me"
 SUCCESS_HEADING = "Successfully sent your message."
-EMAIL_PATTERN = re.compile(r"[\w.+'-]+@[\w-]+(\.[\w-]+)+", re.ASCII)
 
 print("Day 60 - 100 Days of Code.")
 print("Welcome to Blog Website with a Contact Form.")
@@ -29,6 +28,24 @@ print("Welcome to Blog Website with a Contact Form.")
 posts = requests.get(url=BLOGS_API_URL, timeout=TIMEOUT_IN_SECONDS).json()
 
 app = Flask(__name__)
+
+
+def is_email_valid(email):
+    """
+    Checks whether the text is a complete email address, without contacting the internet.
+
+    Args:
+        email (str): The email address entered by the visitor.
+
+    Returns:
+        bool: True when the address can be replied to, otherwise False.
+    """
+    try:
+        validate_email(email, check_deliverability=False)
+    except EmailNotValidError:
+        return False
+    # Addresses with other characters do not work with every mail server.
+    return email.isascii()
 
 
 def send_email(name, email, phone, message):
@@ -91,7 +108,7 @@ def contact():
     form_data = {field: request.form.get(field, "").strip() for field in CONTACT_FIELDS}
     if not all(form_data.values()):
         error, status_code = "Please fill in every field.", 400
-    elif not EMAIL_PATTERN.fullmatch(form_data["email"]):
+    elif not is_email_valid(form_data["email"]):
         error, status_code = "Please enter a valid email address.", 400
     elif not all((my_email, my_password, smtp_address)):
         error, status_code = "Your message was not sent, because email is not set up on this website yet.", 503
