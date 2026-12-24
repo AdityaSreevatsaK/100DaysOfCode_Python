@@ -10,7 +10,6 @@ from wtforms.validators import DataRequired, Email, Length
 # Demo login published in the course. Never keep real credentials in the code.
 DEMO_EMAIL = "admin@email.com"
 DEMO_PASSWORD = "12345678"
-MINIMUM_PASSWORD_LENGTH = 8
 
 app = Flask(__name__)
 # The secret key signs the CSRF token. A random key is used when none is set in the environment.
@@ -22,33 +21,21 @@ print("Welcome to Flask Secrets.")
 
 
 class LoginForm(FlaskForm):
-    """
-    Form to log in with an email address and a password.
-    """
+    """Form to log in with an email address and a password."""
     email = EmailField(label="Email", validators=[DataRequired(), Email()])
-    password = PasswordField(label="Password", validators=[DataRequired(), Length(min=MINIMUM_PASSWORD_LENGTH)])
+    password = PasswordField(label="Password", validators=[DataRequired(), Length(min=8)])
     submit = SubmitField(label="Log In")
 
 
 @app.route("/")
 def home():
-    """
-    Renders the home page.
-
-    Returns:
-        str: Rendered HTML template for the home page.
-    """
+    """Renders the home page."""
     return render_template(template_name_or_list="index.html")
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    """
-    Renders the login page and checks the submitted credentials.
-
-    Returns:
-        str: Rendered HTML template for the login page, or for the success or denied page after a valid submission.
-    """
+    """Renders the login page, then the success or denied page once the form is valid."""
     login_form = LoginForm()
     if login_form.validate_on_submit():
         if login_form.email.data == DEMO_EMAIL and login_form.password.data == DEMO_PASSWORD:
