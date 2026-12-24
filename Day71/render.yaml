@@ -1,0 +1,26 @@
+# Render Blueprint for the blog. DEPLOYMENT.md explains how to use it.
+services:
+  - type: web
+    name: day71-blog
+    runtime: python
+    plan: free
+    rootDir: Day71
+    buildCommand: pip install -r requirements.txt
+    # One worker creates the tables without a race, and the threads let it serve several visitors at once.
+    startCommand: gunicorn --workers 1 --threads 4 --bind 0.0.0.0:$PORT Day71:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: APP_ENVIRONMENT
+        value: production
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: day71-blog-database
+          property: connectionString
+
+databases:
+  - name: day71-blog-database
+    plan: free
