@@ -6,7 +6,7 @@ beautifulsoup4>=4.13,<5
 requests>=2.32,<3
 selenium>=4.34,<5
 spotipy>=2.25,<3
-twilio>=9.6,<10
+twilio>=9.14.1,<10
 
 # Flask web apps
 Bootstrap-Flask>=2.4,<3
