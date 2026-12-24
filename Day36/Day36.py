@@ -1,11 +1,9 @@
 import smtplib
-from datetime import datetime as dt, timedelta as td
+import sys
 
 import requests
 
 send_email = False
-ZERO = 0
-ONE = 1
 TWO = 2
 appender = ""
 whitespace = " "
@@ -39,27 +37,18 @@ news_api_parameters = {
 
 print("Day 36 - 100 Days of Code.")
 print("Welcome to Stock Price Monitor.")
-current_day = dt.now().strftime("%A")
-if current_day == "Monday":
-    yesterday_offset_value = TWO
-    day_before_yesterday_offset_value = TWO
-elif current_day == "Tuesday":
-    yesterday_offset_value = ZERO
-    day_before_yesterday_offset_value = TWO
-else:
-    yesterday_offset_value = ZERO
-    day_before_yesterday_offset_value = ZERO
-
-yesterday = str(dt.now() - td(ONE + yesterday_offset_value))[:10]
-day_before_yesterday = str(dt.now() - td(TWO + day_before_yesterday_offset_value))[:10]
 stock_price = requests.get(url=stock_price_api_url, params=stock_price_api_parameters)
 stock_price.raise_for_status()
-stock_price = stock_price.json()["Time Series (Daily)"]
-# stock_price = demo["Time Series (Daily)"]
-yesterday_stock_price = float(stock_price[yesterday]['4. close'])
-day_before_yesterday_stock_price = float(stock_price[day_before_yesterday]['4. close'])
-percentage_change_in_stock_price = ((yesterday_stock_price - day_before_yesterday_stock_price) * 100 /
-                                    day_before_yesterday_stock_price)
+try:
+    stock_price = stock_price.json()["Time Series (Daily)"]
+    # stock_price = demo["Time Series (Daily)"]
+    # Markets close on weekends and holidays, so use the two most recent trading dates in the response.
+    latest_date, previous_date = sorted(stock_price, reverse=True)[:2]
+    latest_stock_price = float(stock_price[latest_date]['4. close'])
+    previous_stock_price = float(stock_price[previous_date]['4. close'])
+except (KeyError, ValueError):
+    sys.exit("Stock prices are not available in the response. Check the API key and the daily request limit.")
+percentage_change_in_stock_price = (latest_stock_price - previous_stock_price) * 100 / previous_stock_price
 if percentage_change_in_stock_price > 5:
     appender = "INCREASE!"
     send_email = True
@@ -72,20 +61,25 @@ appender += (whitespace + COMPANY_NAME + whitespace + str(round(percentage_chang
 news_details = requests.get(url=news_url, params=news_api_parameters)
 news_details.raise_for_status()
 news_details = news_details.json()["articles"][:3]
-for index in range(len(news_details)):
-    news = ("Title: " + str(news_details[index]["title"].encode('ascii', 'ignore').decode('ascii')) + new_line_character
-            + "Description: " + str(news_details[index]["description"].encode('ascii', 'ignore').decode('ascii')))
+for article in news_details:
+    # The API can return articles without a title or a description.
+    title = article.get("title") or "Not available"
+    description = article.get("description") or "Not available"
+    news = ("Title: " + title.encode('ascii', 'ignore').decode('ascii') + new_line_character
+            + "Description: " + description.encode('ascii', 'ignore').decode('ascii'))
 
     tesla_stock_details.append("Subject: " + appender + new_line_character * TWO + news)
 
-if send_email:
+if send_email and not tesla_stock_details:
+    print("Steep changes in stock price observed, but no news articles were found. No email will be sent.")
+elif send_email:
     print("Steep changes in stock price observed. Email will be sent.")
     with smtplib.SMTP("SMTP.gmail.com") as connection:
         connection.starttls()
         connection.login(user=my_email, password=my_email_password)
-        for iterator in range(3):
+        for stock_detail in tesla_stock_details:
             try:
-                connection.sendmail(from_addr=my_email, to_addrs=my_email, msg=tesla_stock_details[iterator])
+                connection.sendmail(from_addr=my_email, to_addrs=my_email, msg=stock_detail)
             except UnicodeDecodeError:
                 pass
 else:
