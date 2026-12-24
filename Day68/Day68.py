@@ -15,6 +15,7 @@ HASH_METHOD = "pbkdf2:sha256"
 SALT_LENGTH = 8
 FILES_FOLDER = "static/files"
 CHEAT_SHEET = "cheat_sheet.pdf"
+PROTECTED_PAGES = ("show_secrets", "download")
 
 print("Day 68 - 100 Days of Code.")
 print("Welcome to Authentication with Flask.")
@@ -58,16 +59,14 @@ def load_user(user_id):
 
 def get_redirect_target():
     """
-    Finds the page to open after logging in. Addresses of other websites are ignored.
+    Finds the page to open after logging in. Only the protected pages of this website can be opened.
 
     Returns:
-        str: The path the user had asked for, or the path of the secrets page.
+        str: The path of the protected page the user had asked for, or the path of the secrets page.
     """
-    target = request.args.get("next", "")
-    # Browsers read // and /\ as the start of another website, and skip characters such as tabs.
-    is_local_path = target.startswith("/") and not target.startswith("//") and "\\" not in target
-    if is_local_path and target.isprintable():
-        return target
+    for page in PROTECTED_PAGES:
+        if request.args.get("next") == url_for(page):
+            return url_for(page)
     return url_for("show_secrets")
 
 

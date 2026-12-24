@@ -90,17 +90,15 @@ def admin_only(function):
 
 def get_redirect_target():
     """
-    Finds the page to open after logging in. Addresses of other websites are ignored.
+    Finds the page to open after logging in. Only the ID of a blog post is accepted, never an address.
 
     Returns:
-        str: The path the user had asked for, or the path of the homepage.
+        str: The path of the blog post the user came from, or the path of the homepage.
     """
-    target = request.args.get("next", "")
-    # Browsers read // and /\ as the start of another website, and skip characters such as tabs.
-    is_local_path = target.startswith("/") and not target.startswith("//") and "\\" not in target
-    if is_local_path and target.isprintable():
-        return target
-    return url_for("get_all_posts")
+    post_id = request.args.get("post_id", type=int)
+    if post_id is None:
+        return url_for("get_all_posts")
+    return url_for("show_post", post_id=post_id)
 
 
 def add_sample_posts(author):
@@ -261,7 +259,8 @@ def show_post(post_id):
     """
     requested_post = get_requested_post(post_id)
     if request.method == "POST" and not current_user.is_authenticated:
-        return login_manager.unauthorized()
+        flash(login_manager.login_message)
+        return redirect(url_for("login", post_id=post_id))
 
     form = CommentForm()
     if form.validate_on_submit():
