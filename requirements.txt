@@ -21,7 +21,7 @@ SQLAlchemy>=2.0.59,<2.1
 # Data analysis, charts and machine learning
 ipykernel>=7.4.0,<8
 ipython>=8.26,<10
-matplotlib>=3.9,<4
+matplotlib>=3.11.2,<4
 numpy>=2.0,<3
 pandas>=2.3.3,<3
 plotly>=5.24,<6
