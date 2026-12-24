@@ -6,7 +6,7 @@ from portfolio_data import CATEGORIES, GITHUB_PROFILE_URL, PROJECTS, REPOSITORY_
 
 NUMBER_OF_DAYS = 100
 FEATURED_DAYS = (80, 87, 92)  # Each of these days has a drawing in templates/drawings.
-NUMBER_OF_MAIN_TOOLS = 8
+NUMBER_OF_MAIN_TOOLS = 9
 
 print("Day 83 - 100 Days of Code.")
 print("Welcome to Portfolio Website.")
