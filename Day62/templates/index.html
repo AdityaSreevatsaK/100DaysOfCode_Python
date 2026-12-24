@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>☕ Coffee &amp; Wifi 💻</h1>
+    <p class="lead">Looking for a cafe to work from? Compare the coffee, the wifi and the power sockets.</p>
+    <a class="btn btn-warning btn-lg" href="{{ url_for('show_cafes') }}">Show Me!</a>
+</div>
+{% endblock %}
