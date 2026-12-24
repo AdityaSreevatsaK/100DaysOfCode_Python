@@ -45,7 +45,7 @@
             {% include "drawings/day" ~ project.day ~ ".html" %}
             <div class="featured-text">
                 <p class="project-label">Day {{ project.day }}, {{ categories[project.category] }}</p>
-                <h3><a href="{{ get_project_url(project) }}">{{ project.title }}</a></h3>
+                <h3><a href="{{ repository_url }}/tree/master/Day{{ project.day }}">{{ project.title }}</a></h3>
                 <p>{{ project.summary }}</p>
                 <p class="tools">{{ project.tools | join(", ") }}</p>
             </div>

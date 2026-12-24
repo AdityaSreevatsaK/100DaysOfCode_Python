@@ -30,7 +30,7 @@
     <li class="project category-{{ project.category }}" id="day-{{ project.day }}">
         <p class="project-day"><span class="visually-hidden">Day</span> {{ project.day }}</p>
         <div class="project-text">
-            <h2><a href="{{ get_project_url(project) }}">{{ project.title }}</a></h2>
+            <h2><a href="{{ repository_url }}/tree/master/Day{{ project.day }}">{{ project.title }}</a></h2>
             <p>{{ project.summary }}</p>
         </div>
         <div class="project-details">

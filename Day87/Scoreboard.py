@@ -1,51 +1,37 @@
 from turtle import Turtle
 
-STARTING_LIVES = 3
-SCORE_POSITION = (-370, 250)
-LIVES_POSITION = (370, 250)
-SCORE_FONT = ("Courier", 20, "bold")
-MESSAGE_FONT = ("Courier", 30, "bold")
-HINT_FONT = ("Courier", 15, "normal")
-
 
 class Scoreboard(Turtle):
     def __init__(self):
-        super().__init__(visible=False)
+        super().__init__()
         self.color("white")
         self.penup()
+        self.hideturtle()
         self.score = 0
-        self.lives = STARTING_LIVES
+        self.lives = 3
         self.update_scoreboard()
 
     def update_scoreboard(self):
-        """
-        Method to update the score and lives on screen.
-        """
+        """Method to update the score and lives on screen."""
         self.clear()
-        self.goto(SCORE_POSITION)
-        self.write(f"Score: {self.score}", align="left", font=SCORE_FONT)
-        self.goto(LIVES_POSITION)
-        self.write(f"Lives: {self.lives}", align="right", font=SCORE_FONT)
+        self.goto(-370, 250)
+        self.write(f"Score: {self.score}", align="left", font=("Courier", 20, "bold"))
+        self.goto(370, 250)
+        self.write(f"Lives: {self.lives}", align="right", font=("Courier", 20, "bold"))
 
     def add_points(self, points):
-        """
-        Method to add the points of a brick to the score.
-        """
+        """Method to add the points of a brick to the score."""
         self.score += points
         self.update_scoreboard()
 
     def lose_life(self):
-        """
-        Method to take away a life.
-        """
+        """Method to take away a life."""
         self.lives -= 1
         self.update_scoreboard()
 
-    def show_message(self, message, hint):
-        """
-        Method to show a message with a smaller hint below it.
-        """
+    def show_message(self, message):
+        """Method to show the result of the game."""
         self.goto(0, -60)
-        self.write(message, align="center", font=MESSAGE_FONT)
+        self.write(message, align="center", font=("Courier", 30, "bold"))
         self.goto(0, -100)
-        self.write(hint, align="center", font=HINT_FONT)
+        self.write("Click anywhere to exit.", align="center", font=("Courier", 15, "normal"))

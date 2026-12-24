@@ -1,6 +1,4 @@
-OTHERS = "Others"
-
-# Each subfolder with the file extensions that belong in it. Files with any other extension go to OTHERS.
+# Each subfolder with the file extensions that belong in it. Files with any other extension go to Others.
 FILE_TYPES = {
     "Images": [
         ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".svg", ".tif", ".tiff", ".ico", ".heic", ".avif", ".psd",
@@ -17,7 +15,7 @@ FILE_TYPES = {
         ".py", ".ipynb", ".js", ".ts", ".jsx", ".tsx", ".html", ".htm", ".css", ".java", ".c", ".cpp", ".h", ".cs",
         ".go", ".rs", ".rb", ".php", ".sql", ".json", ".xml", ".yaml", ".yml", ".sh", ".bat", ".ps1",
     ],
-    OTHERS: [],
+    "Others": [],
 }
 
 SHORTCUT_EXTENSIONS = [".lnk", ".url", ".website", ".appref-ms"]

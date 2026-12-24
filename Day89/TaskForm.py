@@ -4,9 +4,7 @@ from wtforms.validators import DataRequired, Length, Optional
 
 
 class TaskForm(FlaskForm):
-    """
-    Form to add or edit a task.
-    """
+    """Form to add or edit a task."""
     title = StringField(label="Task", filters=[lambda title: title.strip() if title else title],
                         validators=[DataRequired(message="Enter a task."), Length(max=200)])
     due_date = DateField(label="Due date (optional)", validators=[Optional()])
