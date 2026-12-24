@@ -13,6 +13,8 @@ VOID_TAGS = ("br", "hr", "img")
 HIDDEN_TAGS = ("script", "style")
 URL_ATTRIBUTES = ("href", "src")
 SAFE_URL_PREFIXES = ("http://", "https://", "mailto:", "/", "#")
+# The time taken by the parser grows steeply with the length of malformed HTML, so very long text is refused.
+MAXIMUM_HTML_LENGTH = 20_000
 
 
 class HtmlSanitiser(HTMLParser):
@@ -82,9 +84,14 @@ def sanitise_html(html):
 
     Returns:
         str | None: The HTML that is safe to display, or the value itself when it is empty.
+
+    Raises:
+        ValueError: When the HTML is too long. The form shows the message next to the field.
     """
     if not html:
         return html
+    if len(html) > MAXIMUM_HTML_LENGTH:
+        raise ValueError(f"Please use at most {MAXIMUM_HTML_LENGTH:,} characters, including the formatting.")
     sanitiser = HtmlSanitiser()
     try:
         sanitiser.feed(html)
