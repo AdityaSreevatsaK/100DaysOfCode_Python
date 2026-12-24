@@ -31,7 +31,7 @@ kaleido==0.2.1; sys_platform != "win32"
 pooch>=1.8,<2
 scikit-learn>=1.6,<2
 scipy>=1.14,<2
-seaborn>=0.13,<0.14
+seaborn>=0.13.2,<0.14
 statsmodels>=0.14.4,<0.16
 
 # Images, documents, speech and desktop automation
