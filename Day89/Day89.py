@@ -3,7 +3,7 @@ import secrets
 from datetime import date
 
 from dotenv import load_dotenv
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, abort, redirect, render_template, request, url_for
 from flask_bootstrap import Bootstrap5
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import CSRFProtect
@@ -15,6 +15,8 @@ from TaskForm import TaskForm
 load_dotenv()
 
 TASK_FILTERS = ("all", "active", "completed")
+# The largest integer SQLite can store. Looking up a higher ID raises an OverflowError.
+MAXIMUM_ID = 2 ** 63 - 1
 
 print("Day 89 - 100 Days of Code.")
 print("Welcome to To-Do List Website.")
@@ -67,6 +69,21 @@ def redirect_to_tasks():
     return redirect(url_for("home", filter=get_chosen_filter()))
 
 
+def get_task_or_404(task_id):
+    """
+    Finds a task by its ID, and stops the request with a 404 error if it does not exist.
+
+    Args:
+        task_id (int): The ID of the task to find.
+
+    Returns:
+        Task: The task with that ID.
+    """
+    if task_id > MAXIMUM_ID:
+        abort(404)
+    return db.get_or_404(Task, task_id)
+
+
 @app.route("/", methods=["GET", "POST"])
 def home():
     """
@@ -109,7 +126,7 @@ def toggle_task(task_id):
     Returns:
         Response: Redirect to the home page.
     """
-    task = db.get_or_404(Task, task_id)
+    task = get_task_or_404(task_id=task_id)
     task.is_completed = not task.is_completed
     db.session.commit()
     return redirect_to_tasks()
@@ -126,7 +143,7 @@ def edit_task(task_id):
     Returns:
         str | Response: Rendered HTML template for the form, or a redirect to the home page.
     """
-    task = db.get_or_404(Task, task_id)
+    task = get_task_or_404(task_id=task_id)
     form = TaskForm(obj=task)
     if form.validate_on_submit():
         task.title = form.title.data
@@ -147,7 +164,7 @@ def delete_task(task_id):
     Returns:
         Response: Redirect to the home page.
     """
-    db.session.delete(db.get_or_404(Task, task_id))
+    db.session.delete(get_task_or_404(task_id=task_id))
     db.session.commit()
     return redirect_to_tasks()
 

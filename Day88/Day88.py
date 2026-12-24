@@ -2,7 +2,7 @@ import os
 import secrets
 
 from dotenv import load_dotenv
-from flask import Flask, flash, redirect, render_template, request, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, url_for
 from flask_bootstrap import Bootstrap5
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import CSRFProtect
@@ -22,6 +22,8 @@ FACILITIES = {
     "has_toilet": {"label": "Toilet", "icon": "badge-wc"},
     "can_take_calls": {"label": "Calls", "icon": "telephone"},
 }
+# The largest integer SQLite can store. Looking up a higher ID raises an OverflowError.
+MAXIMUM_ID = 2 ** 63 - 1
 
 print("Day 88 - 100 Days of Code.")
 print("Welcome to Cafe and Wifi Website.")
@@ -133,6 +135,8 @@ def delete_cafe(cafe_id):
     Returns:
         Response: Redirect to the home page.
     """
+    if cafe_id > MAXIMUM_ID:
+        abort(404)
     cafe = db.get_or_404(Cafe, cafe_id)
     db.session.delete(cafe)
     db.session.commit()

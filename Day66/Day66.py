@@ -24,6 +24,8 @@ URL_FIELDS = ("map_url", "img_url")
 MAXIMUM_LENGTHS = {"name": 100, "map_url": 500, "img_url": 500, "location": 100, "seats": 50}
 FACILITIES = ("has_toilet", "has_wifi", "has_sockets", "can_take_calls")
 BOOLEAN_VALUES = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
+# The largest integer SQLite can store. Looking up a higher ID raises an OverflowError.
+MAXIMUM_ID = 2 ** 63 - 1
 
 print("Day 66 - 100 Days of Code.")
 print("Welcome to Cafe REST API.")
@@ -92,6 +94,19 @@ def error_response(message, status_code, **details):
         tuple[Response, int]: JSON response with the error, and its status code.
     """
     return jsonify(error={HTTPStatus(status_code).phrase: message, **details}), status_code
+
+
+def find_cafe(cafe_id):
+    """
+    Finds a cafe by its ID.
+
+    Args:
+        cafe_id (int): The ID of the cafe to find.
+
+    Returns:
+        Cafe | None: The cafe, or None if there is no cafe with that ID.
+    """
+    return db.session.get(Cafe, cafe_id) if cafe_id <= MAXIMUM_ID else None
 
 
 def format_price(price):
@@ -250,7 +265,7 @@ def update_price(cafe_id):
     Returns:
         Response: JSON response with the updated cafe, or an error.
     """
-    cafe = db.session.get(Cafe, cafe_id)
+    cafe = find_cafe(cafe_id=cafe_id)
     if cafe is None:
         return error_response(message="Sorry, a cafe with that ID was not found.", status_code=404)
 
@@ -279,7 +294,7 @@ def delete_cafe(cafe_id):
         return error_response(message="Sorry, that's not allowed. Make sure you have the correct api-key.",
                               status_code=403)
 
-    cafe = db.session.get(Cafe, cafe_id)
+    cafe = find_cafe(cafe_id=cafe_id)
     if cafe is None:
         return error_response(message="Sorry, a cafe with that ID was not found.", status_code=404)
 
