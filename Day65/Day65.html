@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<!--
+    Day 65 - 100 Days of Code.
+    Web design school: a website for Heron & Reed, an invented hotel on an invented estuary.
+
+    The order of the page follows the questions of a guest: where is it, what is it like, where would I sleep,
+    what does it look like, and how do I book? The design choices are explained at the top of style.css.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Heron &amp; Reed is an invented hotel with eleven rooms above the tide.">
+        <title>Heron &amp; Reed - A Small Hotel on the Estuary</title>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to the main content</a>
+
+        <!-- Drawings that are used more than once. -->
+        <svg class="shared-drawings" aria-hidden="true">
+            <symbol id="heron" viewBox="0 0 140 216">
+                <path d="M54 130 V212 M66 130 V212" stroke="currentColor" stroke-width="4" fill="none"/>
+                <path d="M16 146 C30 100 70 76 94 96 C94 122 62 144 16 146 Z" fill="currentColor"/>
+                <path d="M86 102 C112 82 66 62 82 32" stroke="currentColor" stroke-width="10" stroke-linecap="round"
+                      fill="none"/>
+                <path d="M74 28 C78 16 94 16 100 24 L138 32 L98 36 C88 40 76 38 74 28 Z" fill="currentColor"/>
+                <path d="M80 24 C66 18 56 24 46 34" stroke="currentColor" stroke-width="3" fill="none"/>
+            </symbol>
+            <symbol id="reeds" viewBox="0 0 160 240">
+                <path d="M20 240 C22 170 16 110 8 60 M46 240 C46 150 50 90 58 30 M78 240 C76 170 80 120 74 72
+                         M104 240 C108 160 104 100 116 44 M136 240 C134 180 144 130 150 90"
+                      stroke="currentColor" stroke-width="4" fill="none"/>
+                <path d="M34 240 C30 200 14 170 0 156 M92 240 C96 200 116 172 134 160 M64 240 C60 206 46 186 34 176"
+                      stroke="currentColor" stroke-width="5" fill="none"/>
+                <path d="M8 60 L4 28 M58 30 L62 2 M74 72 L73 40 M116 44 L121 14 M150 90 L154 62"
+                      stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/>
+            </symbol>
+        </svg>
+
+        <header class="site-header">
+            <a class="hotel-name" href="#top">Heron &amp; Reed</a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#stay">The stay</a></li>
+                    <li><a href="#rooms">Rooms</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main">
+            <!-- Visual hierarchy: the heading is the largest text, and only one button is filled with colour. -->
+            <section class="hero" id="top">
+                <div class="hero-text">
+                    <h1>Wake up above the tide</h1>
+                    <p>Eleven quiet rooms on stilts, where the estuary comes in under the floorboards twice a day.</p>
+                    <div class="hero-links">
+                        <a class="button" href="#rooms">See the rooms</a>
+                        <a class="text-link" href="#contact">Ask about a stay</a>
+                    </div>
+                </div>
+                <svg class="hero-scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="dawn-sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0.25" stop-color="#DCEAE6"/>
+                            <stop offset="0.7" stop-color="#F0E3CC"/>
+                            <stop offset="1" stop-color="#F6C99A"/>
+                        </linearGradient>
+                        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#8FB9B2"/>
+                            <stop offset="1" stop-color="#2C6468"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1440" height="560" fill="url(#dawn-sky)"/>
+                    <circle cx="700" cy="500" r="62" fill="#F2A65A"/>
+                    <path d="M0 520 C180 470 330 500 520 516 C720 534 860 482 1060 494 C1220 502 1330 470 1440 486
+                             V570 H0 Z" fill="#A9C7BF"/>
+                    <path d="M0 546 C240 520 420 540 640 548 C900 556 1160 524 1440 534 V580 H0 Z" fill="#7FA9A3"/>
+                    <rect y="560" width="1440" height="240" fill="url(#water)"/>
+
+                    <!-- The light of the sun on the water. -->
+                    <path d="M640 578 H760 M656 598 H744 M630 620 H770 M668 644 H732 M650 670 H752"
+                          stroke="#F6C99A" stroke-width="7" stroke-linecap="round"/>
+
+                    <!-- The hotel on its stilts. -->
+                    <path d="M850 540 V640 M910 540 V640 M970 540 V640 M1030 540 V640 M1090 540 V640 M1150 540 V640
+                             M1210 540 V640" stroke="#17383A" stroke-width="9"/>
+                    <rect x="830" y="530" width="560" height="14" fill="#17383A"/>
+                    <path d="M1240 544 V630 M1300 544 V630 M1360 544 V630" stroke="#17383A" stroke-width="6"/>
+                    <rect x="860" y="400" width="350" height="130" fill="#24575A"/>
+                    <path d="M836 404 L930 306 H1140 L1234 404 Z" fill="#17383A"/>
+                    <rect x="1090" y="270" width="28" height="60" fill="#17383A"/>
+                    <path d="M940 404 L992 330 L1044 404 Z" fill="#24575A"/>
+                    <g fill="#F7D79B">
+                        <circle cx="992" cy="376" r="13"/>
+                        <rect x="884" y="428" width="38" height="56" rx="3"/>
+                        <rect x="944" y="428" width="38" height="56" rx="3"/>
+                        <rect x="1088" y="428" width="38" height="56" rx="3"/>
+                        <rect x="1148" y="428" width="38" height="56" rx="3"/>
+                    </g>
+                    <path d="M1014 530 V452 A21 21 0 0 1 1056 452 V530 Z" fill="#E3A33A"/>
+                    <path d="M862 664 H1200 M900 688 H1160 M880 714 H1120" stroke="#17383A" stroke-width="7"
+                          stroke-linecap="round" opacity="0.35"/>
+
+                    <!-- Birds, reeds and the heron in the foreground. -->
+                    <path d="M650 390 q16 -14 30 0 q14 -14 30 0 M730 350 q12 -11 23 0 q11 -11 23 0
+                             M750 430 q10 -9 19 0 q9 -9 19 0" stroke="#17383A" stroke-width="4" fill="none"/>
+                    <g color="#17383A">
+                        <use href="#heron" x="470" y="548" width="130" height="200"/>
+                        <use href="#reeds" x="10" y="590" width="150" height="225"/>
+                        <use href="#reeds" x="150" y="630" width="130" height="195"/>
+                        <use href="#reeds" x="300" y="655" width="110" height="165"/>
+                        <use href="#reeds" x="1290" y="610" width="150" height="225"/>
+                    </g>
+                </svg>
+            </section>
+
+            <!-- Spacing: a plain list with generous gaps is easier to scan than four boxes with borders. -->
+            <section class="stay" id="stay">
+                <div class="section-heading">
+                    <h2>The day follows the water</h2>
+                    <p>Come and go as you like. Only the tide keeps a timetable here.</p>
+                </div>
+                <ul class="features">
+                    <li>
+                        <h3>Breakfast until noon</h3>
+                        <p>Warm bread, smoked fish and fruit, served on the deck whenever you wake up.</p>
+                    </li>
+                    <li>
+                        <h3>Boats at high water</h3>
+                        <p>Three rowing boats are free for guests. We tell you when to turn back.</p>
+                    </li>
+                    <li>
+                        <h3>A hide in the reeds</h3>
+                        <p>Borrow binoculars at the desk and watch the herons from ten steps away.</p>
+                    </li>
+                    <li>
+                        <h3>One long supper table</h3>
+                        <p>A single menu each evening, cooked from what the boats and the garden bring in.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Visual hierarchy: the largest room gets the largest picture, so the eye starts there. -->
+            <section class="rooms" id="rooms">
+                <div class="section-heading">
+                    <h2>Rooms</h2>
+                    <p>Every price is for two guests for one night, with breakfast.</p>
+                </div>
+                <div class="room-list">
+                    <article class="room room-main">
+                        <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" role="img"
+                             aria-label="Drawing of a bed facing a wide arched window over the estuary.">
+                            <rect width="800" height="460" fill="#24575A"/>
+                            <path d="M170 340 V200 A230 170 0 0 1 630 200 V340 Z" fill="#F0E3CC"/>
+                            <circle cx="480" cy="196" r="36" fill="#F2A65A"/>
+                            <path d="M170 262 C290 232 440 262 630 240 V340 H170 Z" fill="#7FA9A3"/>
+                            <rect x="170" y="284" width="460" height="56" fill="#4D8A88"/>
+                            <path d="M400 32 V340 M170 210 H630" stroke="#17383A" stroke-width="8"/>
+                            <path d="M170 340 V200 A230 170 0 0 1 630 200 V340 Z" fill="none" stroke="#17383A"
+                                  stroke-width="12"/>
+                            <rect y="396" width="800" height="64" fill="#B98A57"/>
+                            <rect x="220" y="346" width="360" height="80" rx="14" fill="#F7F4EC"/>
+                            <rect x="250" y="322" width="130" height="46" rx="16" fill="#FFFFFF"/>
+                            <rect x="420" y="322" width="130" height="46" rx="16" fill="#FFFFFF"/>
+                            <path d="M220 384 H580 V426 H220 Z" fill="#E3A33A"/>
+                            <path d="M84 396 V270" stroke="#17383A" stroke-width="6"/>
+                            <path d="M52 272 L68 214 H100 L116 272 Z" fill="#F7D79B"/>
+                        </svg>
+                        <div class="room-details">
+                            <h3>The Boathouse</h3>
+                            <p>The widest window in the building, a deep bath and your own steps down to the water.</p>
+                            <p class="price">£210 <span>a night</span></p>
+                        </div>
+                    </article>
+                    <article class="room">
+                        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img"
+                             aria-label="Drawing of a writing desk below a square window with reeds outside.">
+                            <rect width="480" height="300" fill="#CFE0DA"/>
+                            <rect x="130" y="34" width="220" height="150" fill="#F0E3CC"/>
+                            <g color="#4D8A88">
+                                <use href="#reeds" x="142" y="62" width="82" height="123"/>
+                                <use href="#reeds" x="236" y="46" width="92" height="138"/>
+                            </g>
+                            <path d="M240 34 V184" stroke="#17383A" stroke-width="6"/>
+                            <rect x="130" y="34" width="220" height="150" fill="none" stroke="#17383A"
+                                  stroke-width="10"/>
+                            <rect y="268" width="480" height="32" fill="#B98A57"/>
+                            <path d="M92 214 H388 M112 214 V274 M368 214 V274" stroke="#17383A" stroke-width="10"/>
+                            <path d="M150 209 V186 H208 V209 Z" fill="#E3A33A"/>
+                            <path d="M328 209 V176 M306 178 L316 146 H340 L350 178 Z" stroke="#24575A"
+                                  stroke-width="5" fill="#F2A65A"/>
+                        </svg>
+                        <div class="room-details">
+                            <h3>The Reed Room</h3>
+                            <p>A writing desk, a small balcony and the sound of the reeds.</p>
+                            <p class="price">£145 <span>a night</span></p>
+                        </div>
+                    </article>
+                    <article class="room">
+                        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img"
+                             aria-label="Drawing of a bed under a sloping roof with stars in the skylight.">
+                            <rect width="480" height="300" fill="#17383A"/>
+                            <path d="M0 300 V210 L240 14 L480 210 V300 Z" fill="#2F6F73"/>
+                            <path d="M270 72 L356 142 L318 188 L232 118 Z" fill="#0F2526" stroke="#F0E3CC"
+                                  stroke-width="7"/>
+                            <g fill="#F7D79B">
+                                <circle cx="276" cy="106" r="4"/>
+                                <circle cx="302" cy="122" r="3"/>
+                                <circle cx="290" cy="142" r="3"/>
+                                <circle cx="326" cy="150" r="5"/>
+                            </g>
+                            <rect y="268" width="480" height="32" fill="#B98A57"/>
+                            <rect x="60" y="214" width="250" height="62" rx="10" fill="#F7F4EC"/>
+                            <rect x="74" y="190" width="84" height="38" rx="13" fill="#FFFFFF"/>
+                            <path d="M170 214 H300 A10 10 0 0 1 310 224 V276 H170 Z" fill="#F2A65A"/>
+                        </svg>
+                        <div class="room-details">
+                            <h3>The Loft</h3>
+                            <p>A bed under the roof, with a skylight placed for looking at stars.</p>
+                            <p class="price">£120 <span>a night</span></p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- The gallery is drawn with SVG in the same few colours, so it belongs to the rest of the page. -->
+            <section class="gallery" id="gallery">
+                <div class="section-heading">
+                    <h2>From first light to lanterns</h2>
+                </div>
+                <div class="gallery-grid">
+                    <figure class="tall">
+                        <svg viewBox="0 0 400 640" preserveAspectRatio="xMidYMid slice" role="img"
+                             aria-label="Drawing of a heron standing in shallow water in front of the rising sun.">
+                            <rect width="400" height="640" fill="#F6C99A"/>
+                            <circle cx="210" cy="250" r="118" fill="#F2A65A"/>
+                            <rect y="430" width="400" height="210" fill="#4D8A88"/>
+                            <path d="M110 462 H300 M140 496 H330 M70 540 H240 M180 584 H350" stroke="#F6C99A"
+                                  stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+                            <g color="#17383A">
+                                <use href="#heron" x="100" y="160" width="208" height="321"/>
+                                <use href="#reeds" x="-20" y="400" width="170" height="255"/>
+                            </g>
+                        </svg>
+                        <figcaption>06:10, a neighbour at breakfast</figcaption>
+                    </figure>
+                    <figure>
+                        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img"
+                             aria-label="Drawing of a table from above, with bread, fruit and two cups of coffee.">
+                            <rect width="480" height="300" fill="#E9DCC3"/>
+                            <path d="M0 0 H480 V300 H0 Z M0 75 H480 M0 150 H480 M0 225 H480" stroke="#D6C29D"
+                                  stroke-width="4" fill="none"/>
+                            <circle cx="228" cy="150" r="96" fill="#FFFFFF"/>
+                            <circle cx="228" cy="150" r="70" fill="#EAF1EE"/>
+                            <rect x="176" y="118" width="104" height="60" rx="30" fill="#B98A57"/>
+                            <path d="M204 126 L196 168 M230 124 L222 172 M256 126 L248 168" stroke="#F0E3CC"
+                                  stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="386" cy="88" r="42" fill="#2F6F73"/>
+                            <circle cx="386" cy="88" r="30" fill="#4A2E1C"/>
+                            <circle cx="70" cy="216" r="42" fill="#2F6F73"/>
+                            <circle cx="70" cy="216" r="30" fill="#4A2E1C"/>
+                            <circle cx="376" cy="214" r="26" fill="#F2A65A"/>
+                            <circle cx="418" cy="232" r="22" fill="#E3A33A"/>
+                            <circle cx="72" cy="78" r="24" fill="#F2A65A"/>
+                        </svg>
+                        <figcaption>09:30, still the first pot of coffee</figcaption>
+                    </figure>
+                    <figure>
+                        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img"
+                             aria-label="Drawing of an empty rowing boat on calm water.">
+                            <rect width="480" height="130" fill="#DCEAE6"/>
+                            <path d="M0 108 C120 82 230 116 330 98 C400 88 440 100 480 94 V140 H0 Z" fill="#A9C7BF"/>
+                            <rect y="130" width="480" height="170" fill="#4D8A88"/>
+                            <path d="M132 172 H362 C352 214 322 228 300 228 H194 C166 228 142 210 132 172 Z"
+                                  fill="#E3A33A"/>
+                            <path d="M132 172 H362 L358 186 H137 Z" fill="#17383A"/>
+                            <path d="M214 180 L96 236 M282 180 L402 236" stroke="#17383A" stroke-width="7"
+                                  stroke-linecap="round"/>
+                            <path d="M160 248 H336 M190 268 H300" stroke="#17383A" stroke-width="6"
+                                  stroke-linecap="round" opacity="0.4"/>
+                        </svg>
+                        <figcaption>14:45, high water</figcaption>
+                    </figure>
+                    <figure class="wide">
+                        <svg viewBox="0 0 980 300" preserveAspectRatio="xMidYMid slice" role="img"
+                             aria-label="Drawing of a wooden walkway at night, lit by a row of lanterns.">
+                            <rect width="980" height="300" fill="#0F2526"/>
+                            <circle cx="820" cy="70" r="30" fill="#F0E3CC"/>
+                            <path d="M0 190 C200 160 420 196 620 176 C780 160 880 184 980 172 V300 H0 Z"
+                                  fill="#17383A"/>
+                            <rect y="236" width="980" height="14" fill="#B98A57"/>
+                            <path d="M60 250 V300 M240 250 V300 M420 250 V300 M600 250 V300 M780 250 V300 M940 250 V300"
+                                  stroke="#7D5B37" stroke-width="10"/>
+                            <path d="M150 236 V130 M330 236 V130 M510 236 V130 M690 236 V130 M870 236 V130"
+                                  stroke="#7FA9A3" stroke-width="6"/>
+                            <g fill="#E3A33A" opacity="0.25">
+                                <circle cx="150" cy="126" r="46"/>
+                                <circle cx="330" cy="126" r="46"/>
+                                <circle cx="510" cy="126" r="46"/>
+                                <circle cx="690" cy="126" r="46"/>
+                                <circle cx="870" cy="126" r="46"/>
+                            </g>
+                            <g fill="#F7D79B">
+                                <rect x="138" y="108" width="24" height="34" rx="6"/>
+                                <rect x="318" y="108" width="24" height="34" rx="6"/>
+                                <rect x="498" y="108" width="24" height="34" rx="6"/>
+                                <rect x="678" y="108" width="24" height="34" rx="6"/>
+                                <rect x="858" y="108" width="24" height="34" rx="6"/>
+                            </g>
+                        </svg>
+                        <figcaption>21:20, the way back from supper</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Contrast: the page turns dark here, which marks the end and draws attention to the way to book. -->
+            <section class="contact" id="contact">
+                <div class="contact-text">
+                    <h2>Tell us when, and we will check the tide</h2>
+                    <p>Send your dates and the room you like. We reply with the price and the time of high water.</p>
+                    <a class="button" href="mailto:stay@heronandreed.example">Email the hotel</a>
+                </div>
+                <dl>
+                    <div>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:stay@heronandreed.example">stay@heronandreed.example</a></dd>
+                    </div>
+                    <div>
+                        <dt>Telephone</dt>
+                        <dd><a href="tel:+441632960142">01632 960 142</a></dd>
+                    </div>
+                    <div>
+                        <dt>Address</dt>
+                        <dd>Heron &amp; Reed, The Causeway, Wrenmouth</dd>
+                    </div>
+                    <div>
+                        <dt>Arriving</dt>
+                        <dd>From three o'clock. The causeway stays dry at every tide.</dd>
+                    </div>
+                </dl>
+            </section>
+        </main>
+
+        <footer>
+            <p>Heron &amp; Reed is an invented hotel, so the address, telephone number and email are not real.</p>
+            <p>Made by Aditya Sreevatsa K.</p>
+        </footer>
+    </body>
+</html>

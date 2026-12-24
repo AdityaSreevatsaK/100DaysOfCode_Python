@@ -1,0 +1,20 @@
+<!-- The colours and the wave of the shells are the ones used in the game of Day 87. -->
+{% set shell_colours = ["lavender", "plum", "lightcoral", "sandybrown", "khaki", "mediumaquamarine"] %}
+{% set wave_heights = [0, -9, -15, -15, -9, 0, 9, 15, 15, 9] %}
+<svg viewBox="0 0 800 500" role="img"
+     aria-label="Drawing of the game: wavy rows of coloured shells above a pebble and a wooden raft.">
+    <rect width="800" height="500" fill="midnightblue"/>
+    {% for colour in shell_colours %}
+    {% set row = loop.index0 %}
+    <g fill="{{ colour }}">
+        {% for wave_height in wave_heights %}
+        {% if (row, loop.index0) not in [(5, 4), (5, 5), (4, 5), (5, 6)] %}
+        <polygon points="-36,0 -28,8 28,8 36,0 28,-8 -28,-8"
+                 transform="translate({{ 58 + loop.index0 * 76 }} {{ 60 + row * 26 + wave_height }})"/>
+        {% endif %}
+        {% endfor %}
+    </g>
+    {% endfor %}
+    <circle cx="470" cy="316" r="9" fill="ghostwhite"/>
+    <polygon points="345,432 455,432 443,448 357,448" fill="peru"/>
+</svg>

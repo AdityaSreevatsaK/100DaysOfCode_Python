@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}About - {% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <h1>About this portfolio</h1>
+</section>
+
+<div class="about">
+    <div class="about-text">
+        <p class="lead">This website shows {{ number_of_projects }} projects by Aditya Sreevatsa K, chosen from the
+            100 Days of Code challenge in Python.</p>
+        <p>Each day of the challenge has its own folder in one public repository. The early games run in a turtle
+            window. Later projects have databases, user accounts, live data from APIs and charts that answer a
+            question.</p>
+        <p>The website is a project too. It is Day 83, a Flask app with its projects in a Python file, and pages that
+            work without JavaScript.</p>
+        <p><a href="{{ repository_url }}">Browse the repository</a> to read the code, or visit the
+            <a href="{{ github_profile_url }}">GitHub profile</a>.</p>
+    </div>
+    <section class="tool-counts" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools used most often</h2>
+        <ul>
+            {% for tool, count in main_tools %}
+            <li>
+                <span>{{ tool }}</span>
+                <span>{{ count }} projects</span>
+                <span class="tool-bar" style="width: {{ (100 * count / main_tools[0][1]) | round(1) }}%"></span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

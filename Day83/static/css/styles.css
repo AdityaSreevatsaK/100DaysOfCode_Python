@@ -1,0 +1,487 @@
+/* Every category has one colour, used for its squares on the map, its numbers and its labels. */
+:root {
+    --ink: #16203A;
+    --quiet-ink: #4C5773;
+    --page: #F4F6FB;
+    --empty-day: #E1E7F2;
+    --line: #C9D2E3;
+    --category-colour: var(--ink);
+
+    --display-font: Bahnschrift, 'DIN Alternate', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+    --text-font: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+    --page-margin: clamp(20px, 5vw, 80px);
+}
+
+.category-web {
+    --category-colour: #2349C7;
+}
+
+.category-games {
+    --category-colour: #B3245B;
+}
+
+.category-data {
+    --category-colour: #0A6E55;
+}
+
+.category-automation {
+    --category-colour: #934600;
+}
+
+.category-desktop {
+    --category-colour: #6A35B0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--text-font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+main {
+    flex: 1;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+ol,
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display-font);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    padding: 8px 16px;
+    background-color: var(--ink);
+    color: white;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--ink);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #2349C7;
+}
+
+/* Header and footer */
+.site-header,
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding: 24px var(--page-margin);
+}
+
+.site-name {
+    font-family: var(--display-font);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-header ul {
+    display: flex;
+    gap: 24px;
+}
+
+.site-header li a {
+    display: inline-block;
+    padding: 4px 0;
+    text-decoration: none;
+}
+
+.site-header li a:hover,
+.site-header li a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+}
+
+footer {
+    margin-top: 96px;
+    border-top: 1px solid var(--line);
+}
+
+/* Home page */
+.intro {
+    display: grid;
+    gap: 56px;
+    padding: 40px var(--page-margin) 0;
+}
+
+.intro-text > p {
+    max-width: 34ch;
+    margin-top: 24px;
+    font-size: 1.25rem;
+}
+
+.intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 32px;
+}
+
+.day-map h2 {
+    font-size: 1.5rem;
+}
+
+.day-map p {
+    margin: 4px 0 16px;
+}
+
+.day-map ol {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+
+.day-map ol a,
+.day-map ol span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background-color: var(--empty-day);
+    color: var(--quiet-ink);
+    font-family: var(--display-font);
+    font-size: clamp(0.8125rem, 1.4vw, 1.125rem);
+    text-decoration: none;
+}
+
+.day-map ol a {
+    background-color: var(--category-colour);
+    color: white;
+    font-weight: 600;
+}
+
+.day-map ol a:hover {
+    outline: 3px solid var(--category-colour);
+    outline-offset: 1px;
+}
+
+.day-map ol a:focus-visible {
+    position: relative;
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 16px;
+}
+
+.legend a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    text-decoration: none;
+}
+
+.legend a::before {
+    width: 14px;
+    height: 14px;
+    background-color: var(--category-colour);
+    content: "";
+}
+
+.legend a:hover {
+    text-decoration: underline;
+}
+
+.featured {
+    padding: 96px var(--page-margin) 0;
+}
+
+.featured > h2 {
+    margin-bottom: 32px;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.featured-list {
+    display: grid;
+    gap: 48px 40px;
+}
+
+.featured-text {
+    max-width: 52ch;
+}
+
+.featured-project svg {
+    margin-bottom: 20px;
+}
+
+.featured-text h3 {
+    margin: 4px 0 8px;
+    font-size: 1.75rem;
+}
+
+.project-label {
+    color: var(--category-colour);
+    font-weight: 600;
+}
+
+.tools {
+    color: var(--quiet-ink);
+}
+
+.featured-text .tools {
+    margin-top: 8px;
+}
+
+.chart-title,
+.chart-label {
+    fill: var(--ink);
+    font-family: var(--text-font);
+    font-size: 24px;
+}
+
+.chart-title {
+    font-weight: 600;
+}
+
+.chart-value {
+    fill: var(--ink);
+    font-family: var(--display-font);
+    font-size: 52px;
+    font-weight: 600;
+}
+
+/* Projects page */
+.page-heading {
+    padding: 40px var(--page-margin) 0;
+}
+
+.filters ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+}
+
+.filters a {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 2px solid var(--category-colour);
+    color: var(--category-colour);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.filters a:hover,
+.filters a[aria-current] {
+    background-color: var(--category-colour);
+    color: white;
+}
+
+.filters span {
+    margin-left: 4px;
+    font-weight: normal;
+}
+
+.project-list {
+    padding: 40px var(--page-margin) 0;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 8px 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 16px;
+}
+
+/* The project chosen on the map of the home page. */
+.project:target {
+    background-color: white;
+    box-shadow: -16px 0 0 white, 16px 0 0 white;
+}
+
+.project-day {
+    color: var(--category-colour);
+    font-family: var(--display-font);
+    font-size: 2.75rem;
+    font-weight: 600;
+    line-height: 0.9;
+}
+
+.project-text h2 {
+    font-size: 1.5rem;
+}
+
+.project-text p {
+    max-width: 58ch;
+    margin-top: 6px;
+}
+
+.project-details {
+    grid-column: 2;
+}
+
+/* About page */
+.about {
+    display: grid;
+    gap: 56px;
+    padding: 40px var(--page-margin) 0;
+}
+
+.about-text {
+    max-width: 62ch;
+}
+
+.about-text p + p {
+    margin-top: 20px;
+}
+
+.about-text .lead {
+    font-size: 1.375rem;
+    line-height: 1.45;
+}
+
+.tool-counts h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.tool-counts li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin-bottom: 14px;
+}
+
+.tool-counts .tool-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    margin-top: 4px;
+    background-color: var(--ink);
+}
+
+/* Page for addresses that do not exist */
+.not-found p {
+    margin-top: 24px;
+}
+
+/* Tablets and wider */
+@media (min-width: 760px) {
+    .featured-list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .featured-project:first-child {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        grid-column: 1 / -1;
+        gap: 40px;
+        align-items: start;
+    }
+
+    .featured-project:first-child h3 {
+        font-size: 2.5rem;
+    }
+
+    .project {
+        grid-template-columns: 96px 3fr 2fr;
+        gap: 32px;
+    }
+
+    .project-day {
+        font-size: 3.5rem;
+    }
+
+    .project-details {
+        grid-column: 3;
+    }
+
+    .about {
+        grid-template-columns: 3fr 2fr;
+        gap: 80px;
+    }
+}
+
+/* Laptops and wider */
+@media (min-width: 1000px) {
+    .intro {
+        grid-template-columns: 1fr minmax(420px, 560px);
+        align-items: start;
+    }
+}

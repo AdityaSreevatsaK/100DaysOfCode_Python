@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Python projects by Aditya Sreevatsa K from the 100 Days of Code challenge.">
+    <title>{% block title %}{% endblock %}Aditya Sreevatsa K</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the main content</a>
+<header class="site-header">
+    <a class="site-name" href="{{ url_for('home') }}">Aditya Sreevatsa K</a>
+    <nav aria-label="Main">
+        <ul>
+            <li>
+                <a href="{{ url_for('show_all_projects') }}"
+                   {% if request.path.startswith('/projects') %}aria-current="page"{% endif %}>Projects</a>
+            </li>
+            <li>
+                <a href="{{ url_for('about') }}"
+                   {% if request.path == '/about' %}aria-current="page"{% endif %}>About</a>
+            </li>
+            <li><a href="{{ github_profile_url }}">GitHub</a></li>
+        </ul>
+    </nav>
+</header>
+<main id="main">
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>Made by Aditya Sreevatsa K.</p>
+    <p><a href="{{ repository_url }}">All the code on GitHub</a></p>
+</footer>
+</body>
+</html>

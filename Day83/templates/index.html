@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="intro">
+    <div class="intro-text">
+        <h1>Aditya Sreevatsa K</h1>
+        <p>Games, websites, data notebooks and small tools, built in Python during the 100 Days of Code challenge.</p>
+        <div class="intro-links">
+            <a class="button" href="{{ url_for('show_all_projects') }}">See all {{ number_of_projects }} projects</a>
+            <a href="{{ github_profile_url }}">GitHub profile</a>
+        </div>
+    </div>
+
+    <!-- The map of the challenge. Each coloured square leads to the project of that day. -->
+    <div class="day-map">
+        <h2 id="day-map-title">Pick a day</h2>
+        <p>The coloured days are the projects in this portfolio.</p>
+        <ol aria-labelledby="day-map-title">
+            {% for day in range(1, number_of_days + 1) %}
+            {% set project = projects_by_day.get(day) %}
+            {% if project %}
+            <li>
+                <a class="category-{{ project.category }}" title="{{ project.title }}"
+                   href="{{ url_for('show_all_projects', _anchor='day-' ~ day) }}"
+                   aria-label="Day {{ day }}: {{ project.title }}">{{ day }}</a>
+            </li>
+            {% else %}
+            <li aria-hidden="true"><span>{{ day }}</span></li>
+            {% endif %}
+            {% endfor %}
+        </ol>
+        <ul class="legend" aria-label="Categories">
+            {% for key, name in categories.items() %}
+            <li><a class="category-{{ key }}" href="{{ url_for('show_category', category=key) }}">{{ name }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="featured" aria-labelledby="featured-title">
+    <h2 id="featured-title">Three to start with</h2>
+    <div class="featured-list">
+        {% for project in featured_projects %}
+        <article class="featured-project category-{{ project.category }}">
+            {% include "drawings/day" ~ project.day ~ ".html" %}
+            <div class="featured-text">
+                <p class="project-label">Day {{ project.day }}, {{ categories[project.category] }}</p>
+                <h3><a href="{{ get_project_url(project) }}">{{ project.title }}</a></h3>
+                <p>{{ project.summary }}</p>
+                <p class="tools">{{ project.tools | join(", ") }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
