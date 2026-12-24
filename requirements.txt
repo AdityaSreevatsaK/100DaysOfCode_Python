@@ -36,7 +36,7 @@ statsmodels>=0.14.4,<0.16
 
 # Images, documents, speech and desktop automation
 colorgram.py>=1.2,<2
-pillow>=11.3,<14
+pillow>=13.0.0,<14
 pyautogui>=0.9.54,<1
 pypdf>=5.0,<8
 pyperclip>=1.8.2,<2
