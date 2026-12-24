@@ -3,24 +3,23 @@ import secrets
 
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, send_from_directory, url_for
-from flask_login import LoginManager, current_user, login_required, login_user, logout_user
-from flask_wtf.csrf import CSRFProtect
+from flask_login import LoginManager, UserMixin, current_user, login_required, login_user, logout_user
+from flask_sqlalchemy import SQLAlchemy
+from flask_wtf import CSRFProtect
+from sqlalchemy import String
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from werkzeug.security import check_password_hash, generate_password_hash
-
-from Database import db
-from User import User
-
-HASH_METHOD = "pbkdf2:sha256"
-SALT_LENGTH = 8
-FILES_FOLDER = "static/files"
-CHEAT_SHEET = "cheat_sheet.pdf"
-PROTECTED_PAGES = ("show_secrets", "download")
 
 print("Day 68 - 100 Days of Code.")
 print("Welcome to Authentication with Flask.")
 
 load_dotenv()
+
+
+class Base(DeclarativeBase):
+    """Base class for the database model."""
+
 
 # Only the CSS folder is public. Otherwise, /static/files/cheat_sheet.pdf would open without logging in.
 app = Flask(__name__, static_folder="static/css", static_url_path="/static/css")
@@ -29,11 +28,22 @@ app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or secrets.token_h
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///users.db"
 
 CSRFProtect(app)
-db.init_app(app)
+db = SQLAlchemy(app=app, model_class=Base)
 
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 login_manager.login_message = "Please log in to open that page."
+
+
+class User(UserMixin, db.Model):
+    """Database model for a registered user."""
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(250), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(250))
+    name: Mapped[str] = mapped_column(String(100))
+
 
 with app.app_context():
     db.create_all()
@@ -41,54 +51,19 @@ with app.app_context():
 
 @login_manager.user_loader
 def load_user(user_id):
-    """
-    Loads the logged-in user from the ID stored in the session.
-
-    Args:
-        user_id (str): The ID of the user.
-
-    Returns:
-        User | None: The user, or None when the ID is not valid or the user no longer exists.
-    """
-    try:
-        return db.session.get(User, int(user_id))
-    except (ValueError, OverflowError):
-        # The ID is not a number, or is too large for SQLite.
-        return None
-
-
-def get_redirect_target():
-    """
-    Finds the page to open after logging in. Only the protected pages of this website can be opened.
-
-    Returns:
-        str: The path of the protected page the user had asked for, or the path of the secrets page.
-    """
-    for page in PROTECTED_PAGES:
-        if request.args.get("next") == url_for(page):
-            return url_for(page)
-    return url_for("show_secrets")
+    """Loads the logged-in user from the ID stored in the session."""
+    return db.session.get(User, int(user_id))
 
 
 @app.route('/')
 def home():
-    """
-    Renders the home page.
-
-    Returns:
-        str: Rendered HTML template for the home page.
-    """
+    """Renders the home page."""
     return render_template(template_name_or_list="index.html")
 
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
-    """
-    Renders the registration form, and creates the account and logs the user in when it is submitted.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect after the form is submitted.
-    """
+    """Renders the registration form, and creates the account and logs the user in when it is submitted."""
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
@@ -97,11 +72,8 @@ def register():
             flash("Please fill in every field.")
             return render_template(template_name_or_list="register.html"), 400
 
-        new_user = User(
-            name=name,
-            email=email,
-            password_hash=generate_password_hash(password, method=HASH_METHOD, salt_length=SALT_LENGTH)
-        )
+        password_hash = generate_password_hash(password, method="pbkdf2:sha256", salt_length=8)
+        new_user = User(name=name, email=email, password_hash=password_hash)
         db.session.add(new_user)
         try:
             db.session.commit()
@@ -116,12 +88,7 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    """
-    Renders the login form and logs the user in when the email and password are correct.
-
-    Returns:
-        str | Response: Rendered HTML template for the form, or a redirect after logging in.
-    """
+    """Renders the login form and logs the user in when the email and password are correct."""
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         user = db.session.scalar(db.select(User).where(User.email == email))
@@ -131,19 +98,17 @@ def login():
             flash("That password is incorrect. Please try again.")
         else:
             login_user(user)
-            return redirect(get_redirect_target())
+            # The address in "next" is only compared, never opened, so it cannot lead to another website.
+            if request.args.get("next") == url_for("download"):
+                return redirect(url_for("download"))
+            return redirect(url_for("show_secrets"))
     return render_template(template_name_or_list="login.html")
 
 
 @app.route("/logout", methods=["POST"])
 @login_required
 def logout():
-    """
-    Logs the user out. Only POST is accepted, so that a link on another website cannot do it.
-
-    Returns:
-        Response: Redirect to the home page.
-    """
+    """Logs the user out. Only POST is accepted, so that a link on another website cannot do it."""
     logout_user()
     return redirect(url_for("home"))
 
@@ -151,25 +116,15 @@ def logout():
 @app.route("/secrets")
 @login_required
 def show_secrets():
-    """
-    Renders the secrets page for logged-in users.
-
-    Returns:
-        str: Rendered HTML template for the secrets page with the name of the user.
-    """
+    """Renders the secrets page for logged-in users."""
     return render_template(template_name_or_list="secrets.html", name=current_user.name)
 
 
 @app.route("/download")
 @login_required
 def download():
-    """
-    Sends the cheat sheet to logged-in users.
-
-    Returns:
-        Response: The PDF file as a download.
-    """
-    return send_from_directory(directory=FILES_FOLDER, path=CHEAT_SHEET, as_attachment=True)
+    """Sends the cheat sheet to logged-in users."""
+    return send_from_directory(directory="static/files", path="cheat_sheet.pdf", as_attachment=True)
 
 
 if __name__ == "__main__":
