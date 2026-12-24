@@ -28,7 +28,7 @@ while True:
             text = price.text
             if "-" in text:
                 try:
-                    cost = int(text.split("-")[1].strip().replace(__old=",", __new=""))
+                    cost = int(text.split("-")[1].strip().replace(",", ""))
                     item_prices.append(cost)
                 except ValueError:
                     continue
@@ -36,7 +36,7 @@ while True:
         upgrades = {cost: id_ for cost, id_ in zip(item_prices, item_ids)}
 
         try:
-            money = int(driver.find_element(by=By.ID, value="money").text.replace(__old=",", __new=""))
+            money = int(driver.find_element(by=By.ID, value="money").text.replace(",", ""))
         except ValueError:
             money = 0
 

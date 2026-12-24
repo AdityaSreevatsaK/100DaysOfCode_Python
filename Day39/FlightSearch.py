@@ -55,6 +55,6 @@ def check_flights(origin_city_code, destination_city_code, from_time, to_time):
         out_date=data[route_string][ZERO]["local_departure"].split("T")[ZERO],
         return_date=data[route_string][1]["local_departure"].split("T")[ZERO]
     )
-    print(f"{flight_data.destination_city}: £{flight_data.price}")
+    print(f"{flight_data.destination_city}: Â£{flight_data.price}")
     return flight_data
 

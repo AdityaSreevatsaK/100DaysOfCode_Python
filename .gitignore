@@ -5,3 +5,20 @@
 .env.*
 !.env.example
 !.env.sample
+
+# Course datasets, downloaded separately for local runs
+Day7[2-9]/data/
+Day8[01]/data/
+
+# SQLite databases created when the apps first run
+*.db
+instance/
+
+# Python and Jupyter caches
+__pycache__/
+.ipynb_checkpoints/
+
+# Files the scripts create when run
+Day86/best_score.txt
+Day91/*.wav
+Day93/books.csv

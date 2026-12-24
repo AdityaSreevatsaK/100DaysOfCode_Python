@@ -7,5 +7,14 @@ updates:
     open-pull-requests-limit: 1
     allow:
       - dependency-type: "all"
+    # Updates are merged automatically, so keep these limits in line with requirements.txt.
+    ignore:
+      - dependency-name: "kaleido"
+      - dependency-name: "pandas"
+        versions: [">=3"]
+      - dependency-name: "plotly"
+        versions: [">=6"]
+      - dependency-name: "SQLAlchemy"
+        versions: [">=2.1"]
     commit-message:
       prefix: "deps"
