@@ -1,0 +1,43 @@
+# Packages imported directly by the daily projects. Written for Python 3.12.
+# Install with: pip install -r requirements.txt
+
+# Web requests, scraping, browser automation and APIs
+beautifulsoup4>=4.13,<5
+requests>=2.32,<3
+selenium>=4.34,<5
+spotipy>=2.25,<3
+twilio>=9.6,<10
+
+# Flask web apps
+Bootstrap-Flask>=2.4,<3
+email-validator>=2.2,<3
+Flask>=3.1,<4
+Flask-CKEditor>=1.0,<2
+Flask-Login>=0.6.3,<0.7
+Flask-SQLAlchemy>=3.1,<4
+Flask-WTF>=1.2,<2
+SQLAlchemy>=2.0.37,<2.1
+
+# Data analysis, charts and machine learning
+ipykernel>=6.29,<8
+ipython>=8.26,<10
+matplotlib>=3.9,<4
+numpy>=2.0,<3
+pandas>=2.2,<3
+plotly>=5.24,<6
+pooch>=1.8,<2
+scikit-learn>=1.6,<2
+scipy>=1.14,<2
+seaborn>=0.13,<0.14
+statsmodels>=0.14.4,<0.16
+
+# Images, documents, speech and desktop automation
+colorgram.py>=1.2,<2
+pillow>=11.3,<14
+pyautogui>=0.9.54,<1
+pypdf>=5.0,<8
+pyperclip>=1.8.2,<2
+pyttsx3>=2.98,<3
+
+# Settings read from .env files
+python-dotenv>=1.1,<2
