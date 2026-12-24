@@ -1,0 +1,22 @@
+{% set title = "Orders" %}
+{% include "header.html" %}
+
+<h1>Your orders</h1>
+{% if orders %}
+<ul class="order-list">
+    {% for order in orders %}
+    <li>
+        <a href="{{ url_for('show_order', order_id=order.id) }}">Order #{{ order.id }}</a>
+        <span class="note">{{ order.created_at.strftime("%d %B %Y") }}</span>
+        <strong>{{ order.total_paise | rupees }}</strong>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty">
+    <p>You have not ordered anything yet.</p>
+    <a class="button" href="{{ url_for('home') }}">Browse the Shop</a>
+</div>
+{% endif %}
+
+{% include "footer.html" %}

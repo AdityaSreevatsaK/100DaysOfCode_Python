@@ -1,0 +1,54 @@
+{% set title = "Cart" %}
+{% include "header.html" %}
+
+<h1>Your cart</h1>
+{% if cart_items %}
+<ul class="cart-list">
+    {% for item in cart_items %}
+    <li class="cart-item">
+        <img src="{{ url_for('static', filename='images/' ~ item.product.image) }}" alt="" width="200" height="160"/>
+        <div class="cart-details">
+            <h2><a href="{{ url_for('show_product', product_id=item.product_id) }}">{{ item.product.name }}</a></h2>
+            <p class="note">{{ item.product.price_paise | rupees }} each</p>
+            {% if not item.is_available %}
+            <p class="field-error">
+                {% if item.product.max_quantity %}Only {{ item.product.max_quantity }} left. Please lower the quantity.
+                {% else %}Sold out. Please remove it to continue.{% endif %}
+            </p>
+            {% endif %}
+            <div class="cart-actions">
+                {% if item.product.max_quantity %}
+                <form class="quantity-form" action="{{ url_for('update_cart', product_id=item.product_id) }}"
+                      method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <input name="quantity" type="number" min="1" max="{{ item.product.max_quantity }}"
+                           value="{{ item.quantity }}" aria-label="Quantity of {{ item.product.name }}" required/>
+                    <button class="button secondary" type="submit">Update</button>
+                </form>
+                {% endif %}
+                <form action="{{ url_for('remove_from_cart', product_id=item.product_id) }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button class="link-button" type="submit" aria-label="Remove {{ item.product.name }}">Remove</button>
+                </form>
+            </div>
+        </div>
+        <p class="price">{{ item.subtotal_paise | rupees }}</p>
+    </li>
+    {% endfor %}
+</ul>
+<div class="cart-total">
+    <p>Total <strong>{{ total_paise | rupees }}</strong></p>
+    {% if is_ready_for_checkout %}
+    <a class="button" href="{{ url_for('checkout') }}">Go to Checkout</a>
+    {% else %}
+    <p class="field-error">Please fix the items marked above before you check out.</p>
+    {% endif %}
+</div>
+{% else %}
+<div class="empty">
+    <p>Your cart is empty.</p>
+    <a class="button" href="{{ url_for('home') }}">Browse the Shop</a>
+</div>
+{% endif %}
+
+{% include "footer.html" %}

@@ -1,0 +1,27 @@
+{% set title = product.name %}
+{% include "header.html" %}
+
+<article class="product">
+    <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="Drawing of the {{ product.name }}"
+         width="200" height="160"/>
+    <div>
+        <a class="category" href="{{ url_for('home', category=product.category) }}">{{ product.category }}</a>
+        <h1>{{ product.name }}</h1>
+        <p class="price">{{ product.price_paise | rupees }}</p>
+        <p>{{ product.description }}</p>
+        {% if product.stock == 0 %}
+        <p><span class="badge sold-out">Sold out</span></p>
+        {% else %}
+        <p class="note">{{ product.stock }} in stock. Up to {{ product.max_quantity }} per order.</p>
+        <form class="quantity-form" action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <label for="quantity">Quantity</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="{{ product.max_quantity }}" value="1"
+                   required/>
+            <button class="button" type="submit">Add to Cart</button>
+        </form>
+        {% endif %}
+    </div>
+</article>
+
+{% include "footer.html" %}
