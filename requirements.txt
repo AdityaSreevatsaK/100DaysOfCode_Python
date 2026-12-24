@@ -23,7 +23,7 @@ ipykernel>=6.29,<8
 ipython>=8.26,<10
 matplotlib>=3.9,<4
 numpy>=2.0,<3
-pandas>=2.2,<3
+pandas>=2.3.3,<3
 plotly>=5.24,<6
 # Saves Plotly 5 charts as images. Windows has its own version because 0.2.1 hung there.
 kaleido==0.1.0.post1; sys_platform == "win32"
