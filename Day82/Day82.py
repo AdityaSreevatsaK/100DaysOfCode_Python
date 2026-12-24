@@ -1,89 +1,65 @@
-import re
-
 from morse_code_art import morse_code_logo
-from morse_code_data import CHARACTER_TO_MORSE, MORSE_TO_CHARACTER
-
-LETTER_SEPARATOR = " "
-WORD_SEPARATOR = " / "
-UNKNOWN_CHARACTER = "#"
-
-# Phones and word processors often replace typed dots and dashes with these look-alikes.
-LOOK_ALIKE_SYMBOLS = str.maketrans({"·": ".", "•": ".", "…": "...", "−": "-", "–": "-", "—": "-", "_": "-"})
 
 print("Day 82 - 100 Days of Code.")
 print("Welcome to Text to Morse Code Converter.")
+print(morse_code_logo)
+
+# The symbols !, &, ;, _ and $ are not in the official standard, but are widely used.
+character_to_morse = {
+    "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".", "F": "..-.", "G": "--.",
+    "H": "....", "I": "..", "J": ".---", "K": "-.-", "L": ".-..", "M": "--", "N": "-.",
+    "O": "---", "P": ".--.", "Q": "--.-", "R": ".-.", "S": "...", "T": "-", "U": "..-",
+    "V": "...-", "W": ".--", "X": "-..-", "Y": "-.--", "Z": "--..",
+    "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-",
+    "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----.",
+    ".": ".-.-.-", ",": "--..--", "?": "..--..", "'": ".----.", "!": "-.-.--", "/": "-..-.",
+    "(": "-.--.", ")": "-.--.-", "&": ".-...", ":": "---...", ";": "-.-.-.", "=": "-...-",
+    "+": ".-.-.", "-": "-....-", "_": "..--.-", '"': ".-..-.", "$": "...-..-", "@": ".--.-."
+}
+morse_to_character = {morse: character for character, morse in character_to_morse.items()}
+does_user_wish_to_continue = True
 
 
-def convert_text_to_morse(text):
-    """
-    Converts text to Morse code. Characters without a Morse code are left out and reported separately.
-
-    Args:
-        text (str): The text to convert.
-
-    Returns:
-        tuple[str, list[str]]: The Morse code, and the characters that could not be converted.
-    """
+def encode_message(message):
+    """Converts text to Morse code. Characters without a Morse code become '#'."""
     morse_words = []
-    unsupported_characters = []
-    for word in text.upper().split():
-        unsupported_characters += [character for character in word if character not in CHARACTER_TO_MORSE]
-        morse_letters = [CHARACTER_TO_MORSE[character] for character in word if character in CHARACTER_TO_MORSE]
-        if morse_letters:
-            morse_words.append(LETTER_SEPARATOR.join(morse_letters))
-    return WORD_SEPARATOR.join(morse_words), list(dict.fromkeys(unsupported_characters))
+    for word in message.upper().split():
+        morse_letters = []
+        for character in word:
+            if character in character_to_morse:
+                morse_letters.append(character_to_morse[character])
+            else:
+                morse_letters.append("#")
+        morse_words.append(" ".join(morse_letters))
+    return " / ".join(morse_words)
 
 
-def convert_morse_to_text(morse_code):
-    """
-    Converts Morse code to text. Codes that are not recognised are shown as '#' and reported separately.
-
-    Args:
-        morse_code (str): Letters separated by a space, and words by a slash or at least three spaces.
-
-    Returns:
-        tuple[str, list[str]]: The text, and the codes that could not be converted.
-    """
-    words = []
-    unsupported_codes = []
-    for morse_word in re.split(r"/|\s{3,}", morse_code.translate(LOOK_ALIKE_SYMBOLS)):
-        codes = morse_word.split()
-        unsupported_codes += [code for code in codes if code not in MORSE_TO_CHARACTER]
-        if codes:
-            words.append("".join(MORSE_TO_CHARACTER.get(code, UNKNOWN_CHARACTER) for code in codes))
-    return " ".join(words), list(dict.fromkeys(unsupported_codes))
-
-
-def display_conversion(result, unsupported_items):
-    """
-    Prints the converted message, along with anything that could not be converted.
-
-    Args:
-        result (str): The converted message.
-        unsupported_items (list[str]): The characters or codes that could not be converted.
-    """
-    if result:
-        print(f"Here is your converted message:\n{result}")
-    else:
-        print("There was nothing to convert.")
-    if unsupported_items:
-        print(f"These could not be converted: {'  '.join(unsupported_items)}")
-
-
-if __name__ == "__main__":
-    print(morse_code_logo)
-    does_user_wish_to_continue = True
-
-    while does_user_wish_to_continue:
-        user_entry = input("Type 'encode' to convert text to Morse code and 'decode' to convert it back:\n")
-        user_entry = user_entry.strip().lower()
-        if user_entry == "encode":
-            display_conversion(*convert_text_to_morse(input("Enter the text:\n")))
-        elif user_entry == "decode":
-            print("Separate the letters with a space and the words with a slash (/).")
-            display_conversion(*convert_morse_to_text(input("Enter the Morse code:\n")))
+def decode_message(message):
+    """Converts Morse code to text. Codes that are not recognised become '#'."""
+    text = ""
+    for code in message.replace("/", " / ").split():
+        if code == "/":
+            text += " "
+        elif code in morse_to_character:
+            text += morse_to_character[code]
         else:
-            print("Invalid option entered.")
-            continue
-        does_user_wish_to_continue = input("Do you wish to continue (yes/no)?\n").strip().lower() in ("yes", "y")
-    print("Goodbye!")
+            text += "#"
+    return text
+
+
+while does_user_wish_to_continue:
+    user_entry = input("Type 'encode' to convert text to Morse code and 'decode' to convert it back:\n").strip().lower()
+    result = ""
+    if user_entry == "encode":
+        result = encode_message(input("Enter the text:\n"))
+        print(f"Here is your encoded message:\n{result}")
+    elif user_entry == "decode":
+        print("Separate the letters with a space and the words with a slash (/).")
+        result = decode_message(input("Enter the Morse code:\n"))
+        print(f"Here is your decoded message:\n{result}")
+    else:
+        print("Invalid option entered.")
+    if "#" in result:
+        print("Anything shown as # could not be converted.")
+    does_user_wish_to_continue = input("Do you wish to continue (yes/no)?\n").strip().lower() in ("yes", "y")
+print("Goodbye!")
