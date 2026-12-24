@@ -7,6 +7,7 @@ from pypdf import PdfReader
 from pypdf.errors import DependencyError, PyPdfError
 
 SAMPLE_PDF = Path(__file__).parent / "sample.pdf"
+AUDIO_FOLDER = Path(__file__).parent
 AUDIO_EXTENSION = ".wav"
 WORDS_PER_MINUTE = 170
 
@@ -180,15 +181,20 @@ def ask_for_audio_path(pdf_path):
     """
     Asks the user where to save the audiobook, without replacing an existing file by accident.
 
+    The default is the folder of this script, whichever folder it is started from.
+
     Args:
         pdf_path (Path): The PDF, which gives the audiobook its default name.
 
     Returns:
         Path: The audio file to create.
     """
-    default_path = Path.cwd() / f"{pdf_path.stem}{AUDIO_EXTENSION}"
+    default_path = AUDIO_FOLDER / f"{pdf_path.stem}{AUDIO_EXTENSION}"
     while True:
-        user_entry = input(f"Enter the audio file to create, or press Enter for {default_path.name}:\n")
+        user_entry = input(
+            f"Enter the audio file to create, "
+            f"or press Enter for {default_path.name} in the {AUDIO_FOLDER.name} folder:\n"
+        )
         user_entry = user_entry.strip().strip('"')
         audio_path = Path(user_entry) if user_entry else default_path
         if audio_path.suffix.lower() != AUDIO_EXTENSION:
