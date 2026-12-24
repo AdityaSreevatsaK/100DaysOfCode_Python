@@ -22,7 +22,7 @@ def move_file(source, destination):
     except FileExistsError:
         return f"{destination.name} already exists there"
     except OSError as error:
-        return error.strerror
+        return error.strerror or str(error) or "Windows gave no reason"
     return None
 
 
