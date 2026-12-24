@@ -25,6 +25,8 @@ matplotlib>=3.9,<4
 numpy>=2.0,<3
 pandas>=2.2,<3
 plotly>=5.24,<6
+# Saves Plotly charts as images. Pinned because 0.2.1 hung on Windows and this version suits Plotly 5.
+kaleido==0.1.0.post1
 pooch>=1.8,<2
 scikit-learn>=1.6,<2
 scipy>=1.14,<2
