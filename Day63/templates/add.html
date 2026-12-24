@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "bootstrap5/form.html" import render_form %}
+
+{% block title %}Add a Book - Virtual Bookshelf{% endblock %}
+
+{% block content %}
+<h1>Add a New Book</h1>
+{{ render_form(form, novalidate=True) }}
+<a class="btn btn-link mt-3" href="{{ url_for('home') }}">Back to My Library</a>
+{% endblock %}
