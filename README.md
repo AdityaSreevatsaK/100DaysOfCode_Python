@@ -1,6 +1,12 @@
 # <p align="center"><i>100 Days of Code - Python.</i></p>
 
-<p>This repository contains days 1 to 59 of the 100 Days of Code Python challenge, covering programming fundamentals, games, automation and web development.</p>
+<p>This repository contains 92 of the 100 days of the 100 Days of Code Python challenge: Days 1 to 64, 66 to 69, 72 to 82 and 84 to 96. They cover programming fundamentals, games, automation, web development with databases and user accounts, REST APIs, data science and portfolio projects.</p>
+
+<p>Days 65, 70, 71, 83 and 97 to 100 are still to be added.</p>
+
+To install the packages used by the projects, run `pip install -r requirements.txt`.
+
+The datasets for the notebooks of Days 72 to 81 are not included. Each notebook names the files it needs and their source at the top. Day 77 does not need any.
 
 <p style="font-style: italic">List of projects in this repository:</p>
 
@@ -89,3 +95,39 @@
 
 ## Advanced.
 * [Day 59](Day59/Day59.py): Upgraded Blog (Flask, HTML, CSS, Bootstrap)
+* [Day 60](Day60/Day60.py): Blog Website with a Contact Form. (Flask, HTML Forms, Smtplib, DotEnv and Requests)
+* [Day 61](Day61/Day61.py): Flask Secrets - Login Form with Validation. (Flask, Flask-WTF and Bootstrap-Flask)
+* [Day 62](Day62/Day62.py): Coffee & Wifi - Cafe Website. (Flask, Flask-WTF, Bootstrap-Flask and CSV)
+* [Day 63](Day63/Day63.py): Virtual Bookshelf. (Flask, Flask-WTF, Flask-SQLAlchemy and SQLite)
+  * [Challenge](Day63/Day63Challenge.py): Bookshelf with Raw SQL. (SQLite)
+* [Day 64](Day64/Day64.py): My Top 10 Movies - Website. (Flask, Flask-WTF, Flask-SQLAlchemy, Requests, DotEnv and TMDB API)
+* [Day 66](Day66/Day66.py): Cafe REST API. (Flask, Flask-SQLAlchemy, SQLite and DotEnv)
+* [Day 67](Day67/Day67.py): RESTful Blog Website. (Flask, SQLAlchemy, SQLite, Flask-WTF, CKEditor and Bootstrap)
+* [Day 68](Day68/Day68.py): Authentication with Flask. (Flask, Flask-Login, Werkzeug, SQLAlchemy and SQLite)
+* [Day 69](Day69/Day69.py): Blog Website with Users - Capstone. (Flask, Flask-Login, SQLAlchemy, Flask-WTF, CKEditor and Gravatar)
+* [Day 72](Day72/Day72.ipynb): College Majors and Salaries. (Pandas)
+* [Day 73](Day73/Day73.ipynb): Popularity of Programming Languages. (Pandas and Matplotlib)
+* [Day 74](Day74/Day74.ipynb): The History of LEGO. (Pandas and Matplotlib)
+* [Day 75](Day75/Day75.ipynb): Google Trends and Time Series. (Pandas and Matplotlib)
+* [Day 76](Day76/Day76.ipynb): Google Play Store Analysis. (Pandas and Plotly)
+* [Day 77](Day77/Day77.ipynb): Computation with NumPy and N-Dimensional Arrays. (NumPy, Matplotlib, Pillow and scikit-learn)
+* [Day 78](Day78/Day78.ipynb): Film Budgets and Box Office Revenue. (Pandas, Seaborn and scikit-learn)
+* [Day 79](Day79/Day79.ipynb): Nobel Prize Analysis. (Pandas, Plotly, Matplotlib, Seaborn and statsmodels)
+* [Day 80](Day80/Day80.ipynb): The Discovery of Handwashing. (Pandas, Plotly, Matplotlib, Seaborn and SciPy)
+* [Day 81](Day81/Day81.ipynb): Predicting House Prices - Capstone. (Pandas, Plotly, Seaborn and scikit-learn)
+
+## Professional.
+* [Day 82](Day82/Day82.py): Text to Morse Code Converter. (Python Script)
+* [Day 84](Day84/Day84.py): Tic Tac Toe. (Python Script)
+* [Day 85](Day85/Day85.py): Image Watermarking App. (Tkinter and Pillow)
+* [Day 86](Day86/Day86.py): Typing Speed Test. (Tkinter)
+* [Day 87](Day87/Day87.py): Pebble Harbour - Brick Breaking Game, inspired by Breakout. (Turtle, Tkinter and Math)
+* [Day 88](Day88/Day88.py): Cafe and Wifi Website. (Flask, Flask-SQLAlchemy, Flask-WTF, Bootstrap, SQLite and DotEnv)
+* [Day 89](Day89/Day89.py): To-Do List Website. (Flask, Flask-SQLAlchemy, Flask-WTF, Bootstrap, SQLite and DotEnv)
+* [Day 90](Day90/Day90.py): Disappearing Text App. (Tkinter)
+* [Day 91](Day91/Day91.py): PDF to Audiobook Converter. (PyPDF and Pyttsx3)
+* [Day 92](Day92/Day92.py): Image Colour Palette Generator. (Flask, NumPy, Pillow, HTML and CSS)
+* [Day 93](Day93/Day93.py): Custom Web Scraper - Book Catalogue. (Beautiful Soup, Web Scraping, Requests and CSV)
+* [Day 94](Day94/Day94.py): Google Dinosaur Game Bot. (PyAutoGUI, Pillow and Time)
+* [Day 95](Day95/Day95.py): Night Garden Guard - Shooting Game, inspired by Space Invaders. (Turtle, Tkinter and Random)
+* [Day 96](Day96/Day96.py): Weather Website - Custom API. (Flask, Requests, Bootstrap and Open-Meteo API)
