@@ -6,10 +6,6 @@
 !.env.example
 !.env.sample
 
-# Course datasets, downloaded separately for local runs
-Day7[2-9]/data/
-Day8[01]/data/
-
 # SQLite databases created when the apps first run
 *.db
 instance/

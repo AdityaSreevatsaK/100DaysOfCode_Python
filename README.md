@@ -4,7 +4,7 @@
 
 To install the packages used by the projects, run `pip install -r requirements.txt`.
 
-The datasets for the notebooks of Days 72 to 81, 99 and 100 are not included. Each notebook names the files it needs and their source at the top. Day 77 does not need any.
+The datasets for the notebooks of Days 72 to 81, 99 and 100 are included beside each notebook, which names their source at the top. Day 77 does not need any. The datasets remain under their original owners' terms and are not covered by this repository's MIT licence.
 
 Day 71 has its own `requirements.txt`, and has not been deployed. Day 98 runs on Windows only.
 
